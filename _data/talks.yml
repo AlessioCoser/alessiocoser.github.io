@@ -44,6 +44,7 @@ talks:
     events: Incontro DevOps Italia
   - title: A bot in minutes with Serverless
     events: Speck & Tech
+    logo: assets/images/events/speckandtech.png
 
 workshops:
   - title: Hexagonal Architecture in the frontend. Yes, you can!
