@@ -39,7 +39,7 @@ layout: default
 <section class="home-section">
   <h2 class="mb-3">Talks &amp; workshops</h2>
   <ul class="talk-list">
-    {% assign featured_talks = site.data.talks.talks | concat: site.data.talks.workshops | where: "featured", true %}
+    {% assign featured_talks = site.data.talks.workshops | concat: site.data.talks.talks | where: "featured", true %}
     {% for item in featured_talks %}{% include talk-item.html item=item %}{% endfor %}
   </ul>
   <a href="{{ site.baseurl }}/talks/">All talks &amp; training &raquo;</a>

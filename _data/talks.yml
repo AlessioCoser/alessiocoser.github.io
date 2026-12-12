@@ -12,13 +12,21 @@ talks:
     featured: true
   - title: eXtreme Collaborative Codebase
     events: XPUG Bergamo
-    featured: true
   - title: A Journey to Microservices Architecture
     events: Agile Venture Firenze
   - title: Si fa presto a dire Serverless
     events: Incontro DevOps Italia
+  - title: A bot in minutes with Serverless
+    events: Speck & Tech
 
 workshops:
+  - title: Hexagonal Architecture nel frontend. Si può fare!
+    events: Working Software Conference 2025
+    year: 2025
+    featured: true
+    links:
+      - title: Workshop repo
+        url: https://github.com/AlessioCoser/react-hexagonal-architecture-workshop-wsc-2025
   - title: "Reinvent the wheel: React from scratch"
     events: Working Software Conference 2024
     year: 2024
