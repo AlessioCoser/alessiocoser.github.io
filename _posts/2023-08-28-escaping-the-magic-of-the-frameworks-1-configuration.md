@@ -3,7 +3,7 @@ layout: post
 title:  "Escaping the magics of the frameworks: 1. Configuration"
 author: alessio
 categories: [ frameworks, springboot, jvm, kotlin, annotations, configuration ]
-image: assets/images/escaping-frameworks-magics.jpg
+image: assets/images/posts/escaping-the-magics-1-configuration.png
 ---
 <script src="https://platform.linkedin.com/in.js" type="text/javascript">lang: en_US</script>
 

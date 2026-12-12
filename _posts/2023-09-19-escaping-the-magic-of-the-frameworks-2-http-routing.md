@@ -3,7 +3,7 @@ layout: post
 title:  "Escaping the magics of the frameworks: 2. HTTP Routing"
 author: alessio
 categories: [ frameworks, springboot, jvm, kotlin, annotations, controllers ]
-image: assets/images/escaping-frameworks-magics-2.jpg
+image: assets/images/posts/escaping-the-magics-2-http-routing.png
 ---
 <script src="https://platform.linkedin.com/in.js" type="text/javascript">lang: en_US</script>
 

@@ -3,7 +3,7 @@ layout: post
 title:  "Why I avoid ORMs"
 author: alessio
 categories: [ orm, kotlin, jvm, hibernate ]
-image: assets/images/avoid-orm.jpg
+image: assets/images/posts/why-i-avoid-orms.png
 ---
 <script src="https://platform.linkedin.com/in.js" type="text/javascript">lang: en_US</script>
 
