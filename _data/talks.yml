@@ -45,6 +45,7 @@ talks:
     events: XPUG Bergamo
     logos:
       - assets/images/events/xpug-bergamo.png
+    year: 2023
   - title: A Journey to Microservices Architecture
     events: Agile Venture Firenze
     logos:
