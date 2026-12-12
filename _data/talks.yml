@@ -9,9 +9,6 @@ page:
   workshops_title: Workshops
   talks_title: Talks
   training_title: Training
-  cta_title: Want a talk, a workshop or a training for your team?
-  cta_text: Let's talk about what your team needs.
-  cta_button: Get in touch
 
 # Label and icon shown on the card cover, by type.
 types:
