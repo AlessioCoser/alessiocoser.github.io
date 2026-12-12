@@ -12,10 +12,6 @@ I start from the **business problem** and work with product and business people 
 
 Today I practice **augmented coding**: AI coding agents driven by skills I wrote for TDD, slicing and refactoring, so that AI **amplifies engineering discipline** instead of bypassing it.
 
-## Areas of expertise
-
-{% include expertise.html %}
-
 ## Experience
 
 {% include experience-timeline.html summary=true %}

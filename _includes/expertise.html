@@ -1,8 +1,0 @@
-<div class="expertise">
-  {% for group in site.data.expertise %}
-  <div class="expertise-row">
-    <div class="expertise-area"><span class="feature-icon feature-icon-sm feature-{{ group.color }}">{% include icon.html name=group.icon %}</span>{{ group.area }}</div>
-    <ul class="chips">{% for skill in group.skills %}<li class="chip chip-{{ group.color }}">{{ skill }}</li>{% endfor %}</ul>
-  </div>
-  {% endfor %}
-</div>
