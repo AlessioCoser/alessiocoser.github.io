@@ -11,8 +11,8 @@ permalink: "/talks/"
 </section>
 
 <div class="community-banner rounded mb-5">
-  <span class="feature-icon">{% include icon.html name="people-fill" %}</span>
-  <div>{{ t.community.role }} of <strong>{{ t.community.name }}</strong> since {{ t.community.since }}.</div>
+  {% if t.community.logo %}<img class="community-logo" src="{{ site.baseurl }}/{{ t.community.logo }}" alt="{{ t.community.name }}">{% else %}<span class="feature-icon">{% include icon.html name="people-fill" %}</span>{% endif %}
+  <div>{{ t.community.role }} of {% if t.community.url %}<a href="{{ t.community.url }}" target="_blank" rel="noopener"><strong>{{ t.community.name }}</strong></a>{% else %}<strong>{{ t.community.name }}</strong>{% endif %} since {{ t.community.since }}.</div>
 </div>
 
 <h2 class="mb-4">{{ t.page.workshops_title }}</h2>
