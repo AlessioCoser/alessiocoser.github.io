@@ -1,16 +1,14 @@
 {% assign item = include.item %}
-{% case include.type %}
-  {% when "workshop" %}{% assign icon = "laptop-fill" %}{% assign label = "Workshop" %}
-  {% when "training" %}{% assign icon = "easel2-fill" %}{% assign label = "Training" %}
-  {% else %}{% assign icon = "mic-fill" %}{% assign label = "Talk" %}
-{% endcase %}
+{% assign type = include.type | default: "talk" %}
+{% assign label = site.data.talks.types[type].label %}
+{% assign icon = site.data.talks.types[type].icon %}
 <div class="card talk-card h-100">
   {% if item.image %}
   <div class="talk-cover rounded mb-3" style="background-image: url('{{ site.baseurl }}/{{ item.image }}')">
     <span class="talk-type">{{ label }}</span>
   </div>
   {% else %}
-  <div class="talk-cover talk-cover-{{ include.type | default: 'talk' }} talk-cover-v{{ include.variant | default: 0 }} rounded mb-3">
+  <div class="talk-cover talk-cover-{{ type }} talk-cover-v{{ include.variant | default: 0 }} rounded mb-3">
     <span class="talk-type">{{ label }}</span>
     <span class="talk-icon">{% include icon.html name=icon %}</span>
   </div>

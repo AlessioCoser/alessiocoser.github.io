@@ -1,0 +1,25 @@
+# Contact page content. Channels with header: true also appear as icons in the top bar.
+# Icons: file names in _includes/icons. Colors: see _data/home.yml.
+intro: I will be glad to stay in touch with you!
+channels:
+  - label: Email
+    value: alessio@coser.dev
+    url: mailto:alessio@coser.dev
+    icon: envelope-fill
+    color: orange
+  - label: LinkedIn
+    value: in/alessiocoser
+    url: https://linkedin.com/in/alessiocoser
+    icon: linkedin
+    header: true
+    color: blue
+  - label: GitHub
+    value: alessiocoser
+    url: https://github.com/alessiocoser
+    icon: github
+    header: true
+    color: purple
+  - label: Location
+    value: Trento, Italy · Remote
+    icon: geo-alt-fill
+    color: green

@@ -1,0 +1,55 @@
+# Home page content. Icons: file names in _includes/icons (without .svg).
+# Colors: blue, orange, green, yellow, purple, plum.
+
+hero:
+  name: Alessio Coser
+  role: Senior Software Engineer
+  tagline: Helping teams ship working software faster with XP and AI-augmented coding.
+  cv_button: Download CV
+  contact_button: Contact me
+  facts:
+    - icon: briefcase-fill
+      text: 15+ years building software
+    - icon: people-fill
+      text: Co-organizer of XPUG Trento
+    - icon: geo-alt-fill
+      text: Trento, Italy · Remote
+
+help:
+  title: How I help teams
+  intro: I work hands-on with engineering teams, writing code alongside them, to deliver high-value software faster.
+  more_link: More about me
+  cards:
+    - title: Ship faster with XP and AI
+      icon: lightning-charge-fill
+      color: purple
+      text: "I adapt XP practices to AI-driven development: the practices change, the goal stays the same, short feedback loops and software that is easy to change."
+    - title: Bring AI into your product
+      icon: robot
+      color: yellow
+      text: "I build applications with AI inside: MCP servers, agents and multi-agent workflows that mix agent and deterministic steps where reliability matters."
+    - title: Build what the business needs
+      icon: kanban-fill
+      color: orange
+      text: I start from the business problem and work with product and business people, using Event Storming, story mapping and product discovery to shape both the product and its architecture.
+    - title: Evolutionary architectures
+      icon: diagram-3-fill
+      color: blue
+      text: I keep the architecture easy to change, evolving it with the domain through small, safe steps instead of big rewrites.
+    - title: Shape teams around products
+      icon: people-fill
+      color: plum
+      text: Socio-technical workshops, cross-functional teams and Dynamic Reteaming, so the organization adapts as business priorities shift.
+    - title: Grow developers' skills
+      icon: mortarboard-fill
+      color: green
+      text: "Hands-on mentoring and coaching: pairing and mobbing with the team to improve technical skills and workflows, and training like <em>Clean Code that Works</em>."
+
+talks:
+  title: Talks, workshops & training
+  more_link: All talks & training
+
+posts:
+  title: Latest posts
+  count: 3
+  more_link: All posts
