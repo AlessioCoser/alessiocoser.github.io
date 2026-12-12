@@ -7,13 +7,18 @@ topmenu:
 - title: About me
   url: "about-me/"
 
+- title: Talks
+  url: "talks/"
+
+- title: Blog
+  url: "blog/"
+
 - title: Contact
   url: "contact/"
 
-- title: My GitHub
-  url: https://github.com/AlessioCoser/
+- title: Download CV
+  url: "assets/cv/alessio-coser-cv.pdf"
   class: "ml-2 btn btn-dark text-white px-3"
-  external: true
 
 # Footer Menu
 footermenu:
@@ -24,9 +29,15 @@ footermenu:
 - title: About me
   url: "about-me/"
 
+- title: Talks
+  url: "talks/"
+
+- title: Blog
+  url: "blog/"
+
 - title: Contact
   url: "contact/"
 
 - title: My GitHub
-  url: https://github.com/AlessioCoser/
+  url: https://github.com/alessiocoser
   external: true

@@ -1,4 +1,7 @@
 title: "Alessio Coser"
+description: "Senior Software Engineer. Helping teams ship working software faster with XP and AI-augmented coding."
+email: alessio@coser.dev
+cv: /assets/cv/alessio-coser-cv.pdf
 timezone: UTC
 baseurl: ""
 permalink: "/:title/"
@@ -24,9 +27,9 @@ authors:
     name: Alessio Coser
     display_name: Alessio Coser
     avatar: 'assets/images/alessio.png'
-    twitter: https://twitter.com/AlessioCoser
-    linkedin: https://linkedin.com/in/AlessioCoser
-    description: "I am a software crafter and a passionate advocate of eXtreme Programming. I aim to continuously learn better ways to deliver working software faster."
+    linkedin: https://linkedin.com/in/alessiocoser
+    github: https://github.com/alessiocoser
+    description: "Senior Software Engineer. I help teams ship working software faster with eXtreme Programming and AI-augmented coding."
 exclude:
   - "LICENSE.txt"
   - "CNAME"
