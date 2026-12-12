@@ -49,6 +49,7 @@ talks:
     events: Agile Venture Firenze
     logos:
       - assets/images/events/agile-venture-firenze.png
+    year: 2019
   - title: Si fa presto a dire Serverless
     events: Incontro DevOps Italia
     logos:
