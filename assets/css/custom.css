@@ -48,6 +48,12 @@ body {}
   background: linear-gradient(90deg, var(--c-orange), var(--c-yellow));
 }
 
+.section-intro {
+  font-size: 1.1rem;
+  color: #555;
+  margin: -.5rem 0 1.5rem;
+}
+
 .more-link {
   font-weight: 700;
   border-bottom: 2px solid var(--c-yellow);
