@@ -1,0 +1,10 @@
+<ol class="timeline">
+  {% for job in site.data.experience limit: include.limit %}
+  <li class="timeline-item">
+    <span class="timeline-dot"></span>
+    <div class="timeline-period">{{ job.period }}</div>
+    <div class="timeline-title"><strong>{{ job.company }}</strong> · {{ job.role }}</div>
+    {% if include.summary %}<p class="timeline-summary">{{ job.summary }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>

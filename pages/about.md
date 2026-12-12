@@ -14,17 +14,10 @@ Today I practice **augmented coding**: AI coding agents driven by skills I wrote
 
 ## Areas of expertise
 
-- **Practices:** XP, TDD, Refactoring, Trunk Based Development, CI/CD
-- **Product:** Event Storming, Story Mapping, Lean, Dynamic Reteaming
-- **AI:** Augmented Coding, Claude Code, MCP, Agent harness design, Agent integrations
-- **Languages:** TypeScript, JavaScript, Python, Kotlin, Java, React
-- **Data & Cloud:** PostGIS, GeoPandas, AWS, Docker, Kubernetes
+{% include expertise.html %}
 
 ## Experience
 
-{% for job in site.data.experience %}
-**{{ job.company }}** · {{ job.role }} · <span class="text-muted">{{ job.period }}</span>
-: {{ job.summary }}
-{% endfor %}
+{% include experience-timeline.html summary=true %}
 
-The full story is in my [CV (PDF)]({{ site.cv }}).
+<a class="btn btn-dark text-white px-4" href="{{ site.cv }}">{% include icon.html name="file-earmark-pdf-fill" %} Download the full CV</a>

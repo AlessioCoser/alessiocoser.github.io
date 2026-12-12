@@ -1,0 +1,27 @@
+{% assign item = include.item %}
+{% case include.type %}
+  {% when "workshop" %}{% assign icon = "laptop-fill" %}{% assign label = "Workshop" %}
+  {% when "training" %}{% assign icon = "easel2-fill" %}{% assign label = "Training" %}
+  {% else %}{% assign icon = "mic-fill" %}{% assign label = "Talk" %}
+{% endcase %}
+<div class="card talk-card h-100">
+  {% if item.image %}
+  <div class="talk-cover rounded mb-3" style="background-image: url('{{ site.baseurl }}/{{ item.image }}')">
+    <span class="talk-type">{{ label }}</span>
+  </div>
+  {% else %}
+  <div class="talk-cover talk-cover-{{ include.type | default: 'talk' }} talk-cover-v{{ include.variant | default: 0 }} rounded mb-3">
+    <span class="talk-type">{{ label }}</span>
+    <span class="talk-icon">{% include icon.html name=icon %}</span>
+  </div>
+  {% endif %}
+  <div class="card-block">
+    <h3 class="card-title h5 serif-font mb-2">{{ item.title }}</h3>
+    <p class="text-muted small mb-2">{{ item.events }}</p>
+    {% if item.description %}<p class="small mb-2">{{ item.description }}</p>{% endif %}
+    <div class="talk-meta">
+      {% if item.year %}<span class="talk-year">{{ item.year }}</span>{% endif %}
+      {% for link in item.links %}<a class="talk-link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }} {% include icon.html name="box-arrow-up-right" %}</a>{% endfor %}
+    </div>
+  </div>
+</div>
