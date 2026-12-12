@@ -1,0 +1,33 @@
+# Same content as the "Speaker & Trainer" section of the CV.
+# Optional fields per entry: year, description, links (list of {title, url}).
+community:
+  name: XPUG Trento
+  role: Co-organizer
+  since: 2024
+
+talks:
+  - title: Trunk Based Development is a social matter
+    events: Working Software Conference 2023, XPUG Milano, XPUG Trento
+    year: 2023
+    featured: true
+  - title: eXtreme Collaborative Codebase
+    events: XPUG Bergamo
+    featured: true
+  - title: A Journey to Microservices Architecture
+    events: Agile Venture Firenze
+  - title: Si fa presto a dire Serverless
+    events: Incontro DevOps Italia
+
+workshops:
+  - title: "Reinvent the wheel: React from scratch"
+    events: Working Software Conference 2024
+    year: 2024
+    featured: true
+
+training:
+  - title: Clean Code that Works
+    events: Public and private
+  - title: Microservices Architecture
+    events: Private only
+  - title: Rethinking Agility
+    events: Private only

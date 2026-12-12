@@ -22,3 +22,26 @@ body {}
   vertical-align: middle !important;
   padding-bottom: 3px !important;
 }
+.home-hero {
+  padding-top: 2rem;
+}
+
+.home-avatar {
+  max-width: 220px;
+  border-radius: 50%;
+}
+
+.home-section {
+  margin-bottom: 3.5rem;
+}
+
+.talk-list,
+.experience-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.talk-list li,
+.experience-list li {
+  margin-bottom: 0.75rem;
+}

@@ -1,0 +1,21 @@
+# Short version of the "Career Summary" section of the CV.
+- company: QMates
+  role: Senior Software Engineer & Technical Consultant
+  period: 2023 – now
+  summary: Hands-on with engineering teams, aligning domain analysis with business goals and combining modern engineering practices with AI-augmented coding. Led the architectural evolution of a climate risk analysis platform and introduced Dynamic Reteaming at a climate-tech startup.
+- company: Casavo
+  role: Software Engineer (Product Contributor)
+  period: 2022 – 2023
+  summary: Evolved a real estate listing platform in an agile cross-functional team, improving its architecture, quality and testability.
+- company: Chili Tech
+  role: Software Engineer
+  period: 2021 – 2022
+  summary: Movie and TV streaming platform. Pair and mob programming, and support to the organization's Agile transition.
+- company: XPeppers
+  role: Software Developer & XP Consultant
+  period: 2016 – 2021
+  summary: 15 client projects in banking, media, payments, energy, mobility and the public sector. Monolith to microservices migrations and serverless porting of legacy Java.
+- company: Asistar
+  role: Software Developer
+  period: 2011 – 2016
+  summary: Digital signage platforms, VoIP PBXs, websites and e-commerce.

@@ -4,17 +4,27 @@ title: About me
 permalink: "/about-me/"
 ---
 
-I am a _software crafter_ and a passionate advocate of [eXtreme Programming](http://www.extremeprogramming.org/).
-I aim to continuously learn better ways to deliver working software faster.
+I have been building software for over 15 years, mostly with [eXtreme Programming](http://www.extremeprogramming.org/) practices: **TDD**, **pair and mob programming**, [continuous integration](https://martinfowler.com/articles/continuousIntegration.html), to keep feedback loops short.
 
-I have been lucky to have been part of several **cross-functional** teams adopting **eXtreme Programming**. These teams were quite **autonomous** and **responsible** for the [entire life cycle](https://martinfowler.com/bliki/DevOpsCulture.html) of a product or service.
+I believe a team should be autonomous and own its product across the [whole life-cycle](https://martinfowler.com/bliki/DevOpsCulture.html), from development to release and maintenance.
 
-Through these experiences I have learned so much, and I still have a lot to learn.
+I start from the **business problem** and work with product and business people to keep the software aligned with their goals, running workshops like **Event Storming** and **story mapping** to shape both the product and its architecture.
 
-Just to name a few things, I became aware of what **true teamwork** really means: continuous collaboration, sharing, review and feedback through [pair programming](https://martinfowler.com/articles/on-pair-programming.html#RemotePairing) retrospectives, common study or book clubs.
+Today I practice **augmented coding**: AI coding agents driven by skills I wrote for TDD, slicing and refactoring, so that AI **amplifies engineering discipline** instead of bypassing it.
 
-I discovered the effectiveness of [codebase quality](https://www.youtube.com/watch?v=WSes_PexXcA) to keep the cost of change constant over time by adopting some [core design principles](https://youtu.be/llGgO74uXMI) and practices such as **TDD/ATDD**, simple design, hexagonal architecture, [continuous integration](https://martinfowler.com/articles/continuousIntegration.html).
+## Areas of expertise
 
-I realized that keeping things **simple is not easy** at all, both [on the codebase](https://www.infoq.com/presentations/8-lines-code-refactoring/) and in the business processes, but if you are able to keep things simple everyone will benefit from that with less stress, fewer context switches, more clarity and more focus.
+- **Practices:** XP, TDD, Refactoring, Trunk Based Development, CI/CD
+- **Product:** Event Storming, Story Mapping, Lean, Dynamic Reteaming
+- **AI:** Augmented Coding, Claude Code, MCP, Agent harness design, Agent integrations
+- **Languages:** TypeScript, JavaScript, Python, Kotlin, Java, React
+- **Data & Cloud:** PostGIS, GeoPandas, AWS, Docker, Kubernetes
 
-I have experienced the **smoothness** of working in a focused team, **reducing the work in progress**, deciding [not to estimate](https://amzn.eu/d/0hdCgGk) and tackling one small activity at a time. **Activity that is sliced vertically based on business value**, from which feedback is gathered and used to improve it.
+## Experience
+
+{% for job in site.data.experience %}
+**{{ job.company }}** · {{ job.role }} · <span class="text-muted">{{ job.period }}</span>
+: {{ job.summary }}
+{% endfor %}
+
+The full story is in my [CV (PDF)]({{ site.cv }}).

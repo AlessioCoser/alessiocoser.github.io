@@ -1,0 +1,16 @@
+---
+title: Blog
+layout: withsidebar
+permalink: "/blog/"
+---
+
+<section class="row">
+  <h1 class="mb-4">My Posts</h1>
+  <div class="row">
+    {% for post in site.posts %}
+    <div class="col-md-6 mb-5">
+      {% include postbox.html %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
