@@ -1,0 +1,33 @@
+---
+layout: default
+title: Talks & Training
+permalink: "/talks/"
+---
+
+{% assign t = site.data.talks %}
+<section class="page-intro mb-5">
+  <h1 class="mb-3">Talks &amp; Training</h1>
+  <p class="lead mb-0">I share what I learn on teams at conferences, user groups and in training courses.</p>
+</section>
+
+<div class="community-banner rounded mb-5">
+  <span class="feature-icon">{% include icon.html name="people-fill" %}</span>
+  <div>{{ t.community.role }} of <strong>{{ t.community.name }}</strong> since {{ t.community.since }}.</div>
+</div>
+
+<h2 class="mb-4">Workshops</h2>
+{% include talk-grid.html items=t.workshops type="workshop" %}
+
+<h2 class="mb-4 mt-3">Talks</h2>
+{% include talk-grid.html items=t.talks type="talk" %}
+
+<h2 class="mb-4 mt-3">Training</h2>
+{% include talk-grid.html items=t.training type="training" %}
+
+<div class="cta-box rounded mt-4 mb-5">
+  <div>
+    <h3 class="h4 mb-1">Want a talk, a workshop or a training for your team?</h3>
+    <p class="mb-0 text-muted">Let's talk about what your team needs.</p>
+  </div>
+  <a href="{{ site.baseurl }}/contact/" class="btn btn-dark text-white px-4">Get in touch</a>
+</div>

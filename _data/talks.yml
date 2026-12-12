@@ -1,5 +1,6 @@
 # Same content as the "Speaker & Trainer" section of the CV.
-# Optional fields per entry: year, description, links (list of {title, url}).
+# Optional fields per entry: year, description, image (e.g. assets/images/talks/wsc-2025.jpg),
+# links (list of {title, url}), featured (shown on the home page).
 community:
   name: XPUG Trento
   role: Co-organizer

@@ -5,65 +5,86 @@ layout: default
 
 <!-- Hero
 ================================================== -->
-<section class="home-hero mb-5">
+<section class="home-hero rounded mb-5">
   <div class="row align-items-center">
-    <div class="col-md-8">
-      <h1 class="font-weight-bold mb-2">Alessio Coser</h1>
-      <p class="h4 text-muted mb-3">Senior Software Engineer</p>
+    <div class="col-md-8 order-2 order-md-1">
+      <h1 class="home-name mb-1">Alessio Coser</h1>
+      <p class="home-role mb-3">Senior Software Engineer</p>
       <p class="lead mb-4">Helping teams ship working software faster with XP and AI-augmented coding.</p>
-      <a href="{{ site.baseurl }}{{ site.cv }}" class="btn btn-dark text-white px-4 mr-2 mb-2">Download CV</a>
-      <a href="{{ site.baseurl }}/contact/" class="btn btn-outline-dark px-4 mb-2">Contact me</a>
+      <div class="mb-4">
+        <a href="{{ site.baseurl }}{{ site.cv }}" class="btn btn-dark text-white px-4 mr-2 mb-2">{% include icon.html name="file-earmark-pdf-fill" %} Download CV</a>
+        <a href="{{ site.baseurl }}/contact/" class="btn btn-outline-dark px-4 mb-2">Contact me</a>
+      </div>
+      <ul class="hero-facts">
+        <li>{% include icon.html name="briefcase-fill" %} 15+ years building software</li>
+        <li>{% include icon.html name="people-fill" %} Co-organizer of XPUG Trento</li>
+        <li>{% include icon.html name="geo-alt-fill" %} Trento, Italy · Remote</li>
+      </ul>
     </div>
-    <div class="col-md-4 text-center d-none d-md-block">
+    <div class="col-md-4 order-1 order-md-2 text-center mb-4 mb-md-0">
       <img class="home-avatar" src="{{ site.baseurl }}/{{ site.authors.alessio.avatar }}" alt="Alessio Coser">
     </div>
   </div>
 </section>
 
-<!-- About
+<!-- What I do
 ================================================== -->
 <section class="home-section">
-  <h2 class="mb-3">About me</h2>
-  <p>
-    I have been building software for over 15 years, mostly with eXtreme Programming practices.
-    I start from the <strong>business problem</strong> and work with product and business people
-    to shape both the product and its architecture.
-    Today I practice <strong>augmented coding</strong>, so that AI amplifies engineering discipline
-    instead of bypassing it.
-  </p>
-  <a href="{{ site.baseurl }}/about-me/">More about me &raquo;</a>
+  <h2 class="section-title">What I do</h2>
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="feature h-100">
+        <span class="feature-icon feature-blue">{% include icon.html name="code-slash" %}</span>
+        <h3 class="h5">eXtreme Programming</h3>
+        <p class="mb-0">TDD, pair and mob programming, continuous integration: short feedback loops and a codebase that stays easy to change.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="feature h-100">
+        <span class="feature-icon feature-orange">{% include icon.html name="kanban-fill" %}</span>
+        <h3 class="h5">Product &amp; domain</h3>
+        <p class="mb-0">I start from the business problem and run Event Storming and story mapping to shape both the product and its architecture.</p>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="feature h-100">
+        <span class="feature-icon feature-purple">{% include icon.html name="stars" %}</span>
+        <h3 class="h5">AI-augmented coding</h3>
+        <p class="mb-0">AI coding agents driven by skills for TDD, slicing and refactoring, so AI amplifies engineering discipline.</p>
+      </div>
+    </div>
+  </div>
+  <a class="more-link" href="{{ site.baseurl }}/about-me/">More about me &rarr;</a>
 </section>
 
 <!-- Talks
 ================================================== -->
 <section class="home-section">
-  <h2 class="mb-3">Talks &amp; workshops</h2>
-  <ul class="talk-list">
-    {% assign featured_talks = site.data.talks.workshops | concat: site.data.talks.talks | where: "featured", true %}
-    {% for item in featured_talks %}{% include talk-item.html item=item %}{% endfor %}
-  </ul>
-  <a href="{{ site.baseurl }}/talks/">All talks &amp; training &raquo;</a>
+  <h2 class="section-title">Talks &amp; workshops</h2>
+  <div class="row">
+    {% assign shown = 0 %}
+    {% for item in site.data.talks.workshops %}{% if item.featured and shown < 3 %}{% assign shown = shown | plus: 1 %}
+    <div class="col-md-4 mb-4">{% assign variant = shown | modulo: 3 %}{% include talk-card.html item=item type="workshop" variant=variant %}</div>
+    {% endif %}{% endfor %}
+    {% for item in site.data.talks.talks %}{% if item.featured and shown < 3 %}{% assign shown = shown | plus: 1 %}
+    <div class="col-md-4 mb-4">{% assign variant = shown | modulo: 3 %}{% include talk-card.html item=item type="talk" variant=variant %}</div>
+    {% endif %}{% endfor %}
+  </div>
+  <a class="more-link" href="{{ site.baseurl }}/talks/">All talks &amp; training &rarr;</a>
 </section>
 
 <!-- Experience
 ================================================== -->
 <section class="home-section">
-  <h2 class="mb-3">Experience</h2>
-  <ul class="experience-list">
-    {% for job in site.data.experience limit: 4 %}
-    <li>
-      <strong>{{ job.company }}</strong> · {{ job.role }}
-      <span class="text-muted">· {{ job.period }}</span>
-    </li>
-    {% endfor %}
-  </ul>
-  <a href="{{ site.baseurl }}{{ site.cv }}">Full CV (PDF) &raquo;</a>
+  <h2 class="section-title">Experience</h2>
+  {% include experience-timeline.html limit=4 %}
+  <a class="more-link" href="{{ site.baseurl }}{{ site.cv }}">Full CV (PDF) &rarr;</a>
 </section>
 
 <!-- Latest posts
 ================================================== -->
 <section class="home-section">
-  <h2 class="mb-4">Latest posts</h2>
+  <h2 class="section-title">Latest posts</h2>
   <div class="row">
     {% for post in site.posts limit: 3 %}
     <div class="col-md-4 mb-4">
@@ -71,5 +92,5 @@ layout: default
     </div>
     {% endfor %}
   </div>
-  <a href="{{ site.baseurl }}/blog/">All posts &raquo;</a>
+  <a class="more-link" href="{{ site.baseurl }}/blog/">All posts &rarr;</a>
 </section>

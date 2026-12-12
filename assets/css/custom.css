@@ -22,26 +22,365 @@ body {}
   vertical-align: middle !important;
   padding-bottom: 3px !important;
 }
-.home-hero {
-  padding-top: 2rem;
+
+/* Site redesign: palette taken from the post illustrations
+================================================== */
+:root {
+  --c-blue: #03abea;
+  --c-orange: #ea6b48;
+  --c-green: #7bc473;
+  --c-yellow: #e7b34d;
+  --c-purple: #cf8bfc;
+  --c-plum: #8e569d;
+  --c-soft: #f7f4fb;
 }
 
-.home-avatar {
-  max-width: 220px;
-  border-radius: 50%;
+.bi {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+.section-title {
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+.section-title:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--c-orange), var(--c-yellow));
+}
+
+.more-link {
+  font-weight: 700;
+  border-bottom: 2px solid var(--c-yellow);
+}
+.more-link:hover {
+  border-color: var(--c-orange);
 }
 
 .home-section {
-  margin-bottom: 3.5rem;
+  margin-bottom: 4rem;
 }
 
-.talk-list,
-.experience-list {
+/* Hero */
+.home-hero {
+  padding: 3rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(207, 139, 252, .35), transparent 45%),
+    radial-gradient(circle at 75% 95%, rgba(3, 171, 234, .22), transparent 40%),
+    var(--c-soft);
+}
+.home-name {
+  font-size: 3rem;
+  font-weight: 700;
+}
+.home-role {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--c-plum);
+}
+.home-avatar {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  box-shadow: 0 12px 30px rgba(142, 86, 157, .25);
+}
+.hero-facts {
   list-style: none;
-  padding-left: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  font-size: .95rem;
+  color: #555;
+}
+.hero-facts .bi {
+  color: var(--c-plum);
+  margin-right: .3rem;
+}
+@media (max-width: 767px) {
+  .home-hero { padding: 2rem 1.5rem; }
+  .home-name { font-size: 2.2rem; }
+  .home-avatar { max-width: 150px; }
 }
 
-.talk-list li,
-.experience-list li {
-  margin-bottom: 0.75rem;
+/* Feature icons */
+.feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  color: #fff;
+  background: var(--c-plum);
+  margin-bottom: 1rem;
+}
+.feature-icon-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 1rem;
+  margin: 0 .6rem 0 0;
+}
+.feature-blue { background: var(--c-blue); }
+.feature-orange { background: var(--c-orange); }
+.feature-green { background: var(--c-green); }
+.feature-yellow { background: var(--c-yellow); }
+.feature-purple { background: var(--c-purple); }
+
+.feature {
+  padding: 1.75rem;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .04);
+}
+.feature p {
+  font-size: .95rem;
+  color: #555;
+}
+
+/* Talk cards */
+.talk-cover {
+  position: relative;
+  aspect-ratio: 730 / 383;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+.talk-cover-talk { background-color: var(--c-blue); }
+.talk-cover-workshop { background-color: var(--c-orange); }
+.talk-cover-training { background-color: var(--c-green); }
+.talk-cover-talk, .talk-cover-workshop, .talk-cover-training {
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(255, 255, 255, .18) 0 18%, transparent 18.5%),
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, .14) 0 22%, transparent 22.5%),
+    radial-gradient(circle at 70% 110%, rgba(0, 0, 0, .08) 0 30%, transparent 30.5%);
+}
+.talk-cover-v1 {
+  background-image:
+    radial-gradient(circle at 85% 80%, rgba(255, 255, 255, .18) 0 20%, transparent 20.5%),
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, .14) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 30% 120%, rgba(0, 0, 0, .08) 0 28%, transparent 28.5%) !important;
+}
+.talk-cover-v2 {
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, .16) 0 26%, transparent 26.5%),
+    radial-gradient(circle at 95% 95%, rgba(0, 0, 0, .08) 0 22%, transparent 22.5%),
+    radial-gradient(circle at 5% 60%, rgba(255, 255, 255, .14) 0 12%, transparent 12.5%) !important;
+}
+.talk-grid .talk-cover {
+  aspect-ratio: 16 / 7;
+}
+.talk-grid .talk-icon {
+  font-size: 3rem;
+}
+.talk-icon {
+  font-size: 4rem;
+  color: #fff;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .15));
+  transition: transform .3s;
+}
+.talk-card:hover .talk-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+.talk-type {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .92);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #333;
+}
+.talk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.talk-year {
+  padding: 1px 10px;
+  border-radius: 20px;
+  background: #f1f1f1;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.talk-link {
+  padding: 1px 10px;
+  border-radius: 20px;
+  border: 1px solid #333;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.talk-link:hover {
+  background: #333;
+  color: #fff;
+}
+.talk-link .bi {
+  font-size: .7rem;
+}
+
+/* Talks page */
+.community-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--c-soft);
+  font-size: 1.1rem;
+}
+.community-banner .feature-icon {
+  margin: 0;
+}
+.cta-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 95% 50%, rgba(231, 179, 77, .35), transparent 40%),
+    var(--c-soft);
+}
+
+/* Experience timeline */
+.timeline {
+  list-style: none;
+  padding: 0 0 0 1.75rem;
+  margin: 0 0 1.5rem;
+  position: relative;
+}
+.timeline:before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #e6e0ee;
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.timeline-dot {
+  position: absolute;
+  left: -1.75rem;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--c-purple);
+}
+.timeline-item:first-child .timeline-dot {
+  border-color: var(--c-orange);
+  box-shadow: 0 0 0 4px rgba(234, 107, 72, .2);
+}
+.timeline-period {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--c-plum);
+}
+.timeline-title {
+  font-family: "PT Sans", sans-serif;
+}
+.timeline-summary {
+  font-family: "PT Sans", sans-serif;
+  margin: .25rem 0 0;
+  font-size: .95rem;
+  color: #555;
+}
+
+/* Expertise */
+.expertise {
+  margin-bottom: 2rem;
+}
+.expertise-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .5rem 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.expertise-area {
+  display: flex;
+  align-items: center;
+  width: 170px;
+  font-family: "PT Sans", sans-serif;
+  font-weight: 700;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  list-style: none;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 1;
+}
+.article-post .chips li.chip {
+  padding: 2px 12px;
+  border-radius: 20px;
+  font-family: "PT Sans", sans-serif;
+  font-size: .9rem;
+  font-weight: 700;
+  background: #f3f3f3;
+}
+.chip-blue { background: #e6f7fd; color: #0379a6; }
+.chip-orange { background: #fdeee9; color: #b5442a; }
+.chip-green { background: #eef8ec; color: #3d7f35; }
+.chip-yellow { background: #fcf3e1; color: #94681a; }
+.chip-purple { background: #f6ebff; color: #7a3fa0; }
+
+/* Contact */
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  font-family: "PT Sans", sans-serif;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .04);
+}
+a.contact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+}
+.contact-card .feature-icon {
+  margin: 0;
+}
+.article-post a.contact-card,
+.article-post a.btn {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .04);
+}
+.article-post a.contact-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
 }
