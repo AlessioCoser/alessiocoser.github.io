@@ -48,6 +48,8 @@ talks:
     events: Agile Venture Firenze
   - title: Si fa presto a dire Serverless
     events: Incontro DevOps Italia
+    logos:
+      - assets/images/events/idi.png
   - title: A bot in minutes with Serverless
     events: Speck & Tech
     logos:
