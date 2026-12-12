@@ -72,9 +72,9 @@ workshops:
 
 training:
   - title: Clean Code that Works
-    events: Public and private
+    events: Delivered at XPeppers
     featured: true
   - title: Microservices Architecture
-    events: Private only
+    events: Delivered at XPeppers
   - title: Rethinking Agility
-    events: Private only
+    events: Delivered at QMates
