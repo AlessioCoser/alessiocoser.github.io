@@ -1,6 +1,29 @@
 # Same content as the "Speaker & Trainer" section of the CV.
 # Optional fields per entry: year, description, image (e.g. assets/images/talks/wsc-2025.jpg),
-# links (list of {title, url}), featured (shown on the home page).
+# links (list of {title, url}), featured (shown on the home page, one per type).
+
+page:
+  title: Talks & Training
+  intro: I share what I learn on teams at conferences, user groups and in training courses.
+  workshops_title: Workshops
+  talks_title: Talks
+  training_title: Training
+  cta_title: Want a talk, a workshop or a training for your team?
+  cta_text: Let's talk about what your team needs.
+  cta_button: Get in touch
+
+# Label and icon shown on the card cover, by type.
+types:
+  talk:
+    label: Talk
+    icon: mic-fill
+  workshop:
+    label: Workshop
+    icon: laptop-fill
+  training:
+    label: Training
+    icon: easel2-fill
+
 community:
   name: XPUG Trento
   role: Co-organizer

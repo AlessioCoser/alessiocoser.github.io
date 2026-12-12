@@ -2,27 +2,27 @@
 title: Home
 layout: default
 ---
+{% comment %}All texts of this page are in _data/home.yml.{% endcomment %}
+{% assign home = site.data.home %}
 
 <!-- Hero
 ================================================== -->
 <section class="home-hero rounded mb-5">
   <div class="row align-items-center">
     <div class="col-md-8 order-2 order-md-1">
-      <h1 class="home-name mb-1">Alessio Coser</h1>
-      <p class="home-role mb-3">Senior Software Engineer</p>
-      <p class="lead mb-4">Helping teams ship working software faster with XP and AI-augmented coding.</p>
+      <h1 class="home-name mb-1">{{ home.hero.name }}</h1>
+      <p class="home-role mb-3">{{ home.hero.role }}</p>
+      <p class="lead mb-4">{{ home.hero.tagline }}</p>
       <div class="mb-4">
-        <a href="{{ site.baseurl }}{{ site.cv }}" class="btn btn-dark text-white px-4 mr-2 mb-2">{% include icon.html name="file-earmark-pdf-fill" %} Download CV</a>
-        <a href="{{ site.baseurl }}/contact/" class="btn btn-outline-dark px-4 mb-2">Contact me</a>
+        <a href="{{ site.baseurl }}{{ site.cv }}" class="btn btn-dark text-white px-4 mr-2 mb-2">{% include icon.html name="file-earmark-pdf-fill" %} {{ home.hero.cv_button }}</a>
+        <a href="{{ site.baseurl }}/contact/" class="btn btn-outline-dark px-4 mb-2">{{ home.hero.contact_button }}</a>
       </div>
       <ul class="hero-facts">
-        <li>{% include icon.html name="briefcase-fill" %} 15+ years building software</li>
-        <li>{% include icon.html name="people-fill" %} Co-organizer of XPUG Trento</li>
-        <li>{% include icon.html name="geo-alt-fill" %} Trento, Italy · Remote</li>
+        {% for fact in home.hero.facts %}<li>{% include icon.html name=fact.icon %} {{ fact.text }}</li>{% endfor %}
       </ul>
     </div>
     <div class="col-md-4 order-1 order-md-2 text-center mb-4 mb-md-0">
-      <img class="home-avatar" src="{{ site.baseurl }}/{{ site.authors.alessio.avatar }}" alt="Alessio Coser">
+      <img class="home-avatar" src="{{ site.baseurl }}/{{ site.authors.alessio.avatar }}" alt="{{ home.hero.name }}">
     </div>
   </div>
 </section>
@@ -30,80 +30,44 @@ layout: default
 <!-- How I help teams
 ================================================== -->
 <section class="home-section">
-  <h2 class="section-title">How I help teams</h2>
-  <p class="section-intro">I work hands-on with engineering teams, writing code alongside them, to deliver high-value software faster.</p>
+  <h2 class="section-title">{{ home.help.title }}</h2>
+  <p class="section-intro">{{ home.help.intro }}</p>
   <div class="row">
-    <div class="col-md-6 col-lg-4 mb-4 feature-col">
-      <div class="feature h-100">
-        <span class="feature-icon feature-purple">{% include icon.html name="lightning-charge-fill" %}</span>
-        <h3 class="h5">Ship faster with XP and AI</h3>
-        <p class="mb-0">I adapt XP practices to AI-driven development: the practices change, the goal stays the same, short feedback loops and software that is easy to change.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-4 mb-4 feature-col">
-      <div class="feature h-100">
-        <span class="feature-icon feature-yellow">{% include icon.html name="robot" %}</span>
-        <h3 class="h5">Bring AI into your product</h3>
-        <p class="mb-0">I build applications with AI inside: MCP servers, agents and multi-agent workflows that mix agent and deterministic steps where reliability matters.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-4 mb-4 feature-col">
-      <div class="feature h-100">
-        <span class="feature-icon feature-orange">{% include icon.html name="kanban-fill" %}</span>
-        <h3 class="h5">Build what the business needs</h3>
-        <p class="mb-0">I start from the business problem and work with product and business people, using Event Storming, story mapping and product discovery to shape both the product and its architecture.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-4 mb-4 feature-col">
-      <div class="feature h-100">
-        <span class="feature-icon feature-blue">{% include icon.html name="diagram-3-fill" %}</span>
-        <h3 class="h5">Evolutionary architectures</h3>
-        <p class="mb-0">I keep the architecture easy to change, evolving it with the domain through small, safe steps instead of big rewrites.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-4 mb-4 feature-col">
-      <div class="feature h-100">
-        <span class="feature-icon feature-plum">{% include icon.html name="people-fill" %}</span>
-        <h3 class="h5">Shape teams around products</h3>
-        <p class="mb-0">Socio-technical workshops, cross-functional teams and Dynamic Reteaming, so the organization adapts as business priorities shift.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg-4 mb-4 feature-col">
-      <div class="feature h-100">
-        <span class="feature-icon feature-green">{% include icon.html name="mortarboard-fill" %}</span>
-        <h3 class="h5">Grow developers' skills</h3>
-        <p class="mb-0">Hands-on mentoring and coaching: pairing and mobbing with the team to improve technical skills and workflows, and training like <em>Clean Code that Works</em>.</p>
-      </div>
-    </div>
+    {% for card in home.help.cards %}
+    <div class="col-md-6 col-lg-4 mb-4 feature-col">{% include feature-card.html card=card %}</div>
+    {% endfor %}
   </div>
-  <a class="more-link" href="{{ site.baseurl }}/about-me/">More about me &rarr;</a>
+  <a class="more-link" href="{{ site.baseurl }}/about-me/">{{ home.help.more_link }} &rarr;</a>
 </section>
 
-<!-- Talks
+<!-- Talks: the first featured entry of each type (see _data/talks.yml)
 ================================================== -->
 <section class="home-section">
-  <h2 class="section-title">Talks, workshops &amp; training</h2>
+  <h2 class="section-title">{{ home.talks.title }}</h2>
   <div class="row">
-    {% assign w = site.data.talks.workshops | where: "featured", true | first %}
-    {% assign t = site.data.talks.talks | where: "featured", true | first %}
-    {% assign tr = site.data.talks.training | where: "featured", true | first %}
-    <div class="col-md-4 mb-4">{% include talk-card.html item=w type="workshop" variant=0 %}</div>
-    <div class="col-md-4 mb-4">{% include talk-card.html item=t type="talk" variant=1 %}</div>
-    <div class="col-md-4 mb-4">{% include talk-card.html item=tr type="training" variant=2 %}</div>
+    {% assign groups = "workshops:workshop,talks:talk,training:training" | split: "," %}
+    {% for group in groups %}
+      {% assign parts = group | split: ":" %}
+      {% assign group_key = parts[0] %}{% assign type = parts[1] %}{% assign variant = forloop.index0 %}
+      {% assign item = site.data.talks[group_key] | where: "featured", true | first %}
+      {% if item %}
+      <div class="col-md-4 mb-4">{% include talk-card.html item=item type=type variant=variant %}</div>
+      {% endif %}
+    {% endfor %}
   </div>
-  <a class="more-link" href="{{ site.baseurl }}/talks/">All talks &amp; training &rarr;</a>
+  <a class="more-link" href="{{ site.baseurl }}/talks/">{{ home.talks.more_link }} &rarr;</a>
 </section>
 
 <!-- Latest posts
 ================================================== -->
 <section class="home-section">
-  <h2 class="section-title">Latest posts</h2>
+  <h2 class="section-title">{{ home.posts.title }}</h2>
   <div class="row">
-    {% for post in site.posts limit: 3 %}
+    {% for post in site.posts limit: home.posts.count %}
     <div class="col-md-4 mb-4">
       {% include postbox.html %}
     </div>
     {% endfor %}
   </div>
-  <a class="more-link" href="{{ site.baseurl }}/blog/">All posts &rarr;</a>
+  <a class="more-link" href="{{ site.baseurl }}/blog/">{{ home.posts.more_link }} &rarr;</a>
 </section>

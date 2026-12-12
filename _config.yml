@@ -1,6 +1,5 @@
 title: "Alessio Coser"
 description: "Senior Software Engineer. Helping teams ship working software faster with XP and AI-augmented coding."
-email: alessio@coser.dev
 cv: /assets/cv/alessio-coser-cv.pdf
 timezone: UTC
 baseurl: ""
@@ -27,8 +26,6 @@ authors:
     name: Alessio Coser
     display_name: Alessio Coser
     avatar: 'assets/images/alessio.png'
-    linkedin: https://linkedin.com/in/alessiocoser
-    github: https://github.com/alessiocoser
     description: "Senior Software Engineer. I help teams ship working software faster with eXtreme Programming and AI-augmented coding."
 exclude:
   - "LICENSE.txt"

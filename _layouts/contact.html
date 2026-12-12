@@ -1,0 +1,17 @@
+---
+layout: page
+---
+{% comment %}All texts of this page are in _data/contact.yml.{% endcomment %}
+{% assign contact = site.data.contact %}
+<p>{{ contact.intro }}</p>
+
+<div class="row contact-cards mt-4">
+  {% for c in contact.channels %}
+  <div class="col-sm-6 mb-4">
+    {% if c.url %}<a class="contact-card" href="{{ c.url }}"{% unless c.url contains "mailto:" %} target="_blank" rel="noopener"{% endunless %}>{% else %}<div class="contact-card">{% endif %}
+      <span class="feature-icon feature-{{ c.color }}">{% include icon.html name=c.icon %}</span>
+      <span><strong>{{ c.label }}</strong><br>{{ c.value }}</span>
+    {% if c.url %}</a>{% else %}</div>{% endif %}
+  </div>
+  {% endfor %}
+</div>

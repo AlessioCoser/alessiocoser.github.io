@@ -1,0 +1,11 @@
+---
+layout: page
+---
+{% comment %}The text is in pages/about.md, the rest in _data/about.yml and _data/experience.yml.{% endcomment %}
+{{ content }}
+
+<h2>{{ site.data.about.experience_title }}</h2>
+
+{% include experience-timeline.html summary=true %}
+
+<a class="btn btn-dark text-white px-4" href="{{ site.baseurl }}{{ site.cv }}">{% include icon.html name="file-earmark-pdf-fill" %} {{ site.data.about.cv_button }}</a>
