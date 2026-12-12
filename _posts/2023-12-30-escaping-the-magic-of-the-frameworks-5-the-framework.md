@@ -3,7 +3,7 @@ layout: post
 title:  "Escaping the magics of the frameworks: 5. The framework"
 author: alessio
 categories: [ frameworks, springboot, jvm, kotlin, annotations, javalin, library ]
-image: assets/images/escaping-frameworks-magics-5.jpg
+image: assets/images/posts/escaping-the-magics-5-the-framework.png
 ---
 <script src="https://platform.linkedin.com/in.js" type="text/javascript">lang: en_US</script>
 

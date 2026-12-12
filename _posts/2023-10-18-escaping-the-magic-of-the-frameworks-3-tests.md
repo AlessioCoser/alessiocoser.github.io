@@ -3,7 +3,7 @@ layout: post
 title:  "Escaping the magics of the frameworks: 3. Tests"
 author: alessio
 categories: [ frameworks, springboot, jvm, kotlin, annotations, tests ]
-image: assets/images/escaping-frameworks-magics-3.jpg
+image: assets/images/posts/escaping-the-magics-3-tests.png
 ---
 <script src="https://platform.linkedin.com/in.js" type="text/javascript">lang: en_US</script>
 
