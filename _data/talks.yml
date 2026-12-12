@@ -31,11 +31,11 @@ workshops:
   - title: "Reinvent the wheel: React from scratch"
     events: Working Software Conference 2024
     year: 2024
-    featured: true
 
 training:
   - title: Clean Code that Works
     events: Public and private
+    featured: true
   - title: Microservices Architecture
     events: Private only
   - title: Rethinking Agility
