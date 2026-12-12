@@ -20,8 +20,8 @@ talks:
     events: Speck & Tech
 
 workshops:
-  - title: Hexagonal Architecture nel frontend. Si può fare!
-    events: Working Software Conference 2025
+  - title: Hexagonal Architecture in the frontend. Yes, you can!
+    events: Working Software Conference 2025 (in Italian)
     year: 2025
     featured: true
     links:
