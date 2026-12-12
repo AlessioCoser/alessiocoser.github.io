@@ -37,6 +37,7 @@ talks:
     events: Working Software Conference 2023, XPUG Milano, XPUG Trento
     logos:
       - assets/images/events/wsc.png
+      - assets/images/events/xpug-milano.png
       - assets/images/events/xpug-trento.png
     year: 2023
     featured: true
