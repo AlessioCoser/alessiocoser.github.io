@@ -224,8 +224,8 @@ body {}
   transform: rotate(5deg);
 }
 .talk-logos-3 {
-  height: 36%;
-  gap: 3%;
+  height: 41%;
+  gap: 2.5%;
 }
 .talk-logo:nth-child(3) {
   transform: rotate(-2deg);

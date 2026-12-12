@@ -47,6 +47,8 @@ talks:
       - assets/images/events/xpug-bergamo.png
   - title: A Journey to Microservices Architecture
     events: Agile Venture Firenze
+    logos:
+      - assets/images/events/agile-venture-firenze.png
   - title: Si fa presto a dire Serverless
     events: Incontro DevOps Italia
     logos:
