@@ -11,7 +11,7 @@ post_class: post-template
 		<!-- Post -->
     {% assign author = site.authors[page.author] %}
 
-		<div class="col-sm-8">
+		<div class="col-lg-8 mx-auto">
       <!-- Post Featured Image -->
 			{% if page.image %}
         <img class="featured-image img-fluid rounded" src="{{ site.baseurl }}/{{ page.image }}" alt="{{ page.title }}">
@@ -51,10 +51,6 @@ post_class: post-template
       <!-- End Prev/Next -->
 		</div>
 		<!-- End Post -->
-		<!-- Sidebar -->
-    <div class="col-sm-4">
-      {% include sidebar.html %}
-    </div>
 	</div>
 <!-- End Article
 ================================================== -->

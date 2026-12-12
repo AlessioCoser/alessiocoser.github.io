@@ -60,7 +60,7 @@ layout: default
 <!-- Talks
 ================================================== -->
 <section class="home-section">
-  <h2 class="section-title">Talks &amp; workshops</h2>
+  <h2 class="section-title">Talks, workshops &amp; training</h2>
   <div class="row">
     {% assign shown = 0 %}
     {% for item in site.data.talks.workshops %}{% if item.featured and shown < 3 %}{% assign shown = shown | plus: 1 %}
@@ -70,15 +70,12 @@ layout: default
     <div class="col-md-4 mb-4">{% assign variant = shown | modulo: 3 %}{% include talk-card.html item=item type="talk" variant=variant %}</div>
     {% endif %}{% endfor %}
   </div>
+  <div class="row">
+    {% for item in site.data.talks.training limit: 3 %}{% assign variant = forloop.index0 | modulo: 3 %}
+    <div class="col-md-4 mb-4">{% include talk-card.html item=item type="training" variant=variant %}</div>
+    {% endfor %}
+  </div>
   <a class="more-link" href="{{ site.baseurl }}/talks/">All talks &amp; training &rarr;</a>
-</section>
-
-<!-- Experience
-================================================== -->
-<section class="home-section">
-  <h2 class="section-title">Experience</h2>
-  {% include experience-timeline.html limit=4 %}
-  <a class="more-link" href="{{ site.baseurl }}{{ site.cv }}">Full CV (PDF) &rarr;</a>
 </section>
 
 <!-- Latest posts

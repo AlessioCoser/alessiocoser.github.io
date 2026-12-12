@@ -1,14 +1,14 @@
 ---
 title: Blog
-layout: withsidebar
+layout: default
 permalink: "/blog/"
 ---
 
-<section class="row">
+<section>
   <h1 class="mb-4">My Posts</h1>
   <div class="row">
     {% for post in site.posts %}
-    <div class="col-md-6 mb-5">
+    <div class="col-md-6 col-lg-4 mb-5">
       {% include postbox.html %}
     </div>
     {% endfor %}
