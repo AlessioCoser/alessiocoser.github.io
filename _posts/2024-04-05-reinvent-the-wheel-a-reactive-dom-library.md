@@ -13,6 +13,27 @@ image: assets/images/posts/reinvent-the-wheel-a-reactive-dom-library.png
 
 The last wheel I reinvented is a **reactive library with DOM components**. I wrote it from scratch, with **no runtime dependencies** (only build and test tools), and I released it on [npmjs.com](https://www.npmjs.com/package/doom-reactive-state).
 
+This is a counter component written with it:
+
+```javascript
+const { signal, Div, H2, Button, Span, d } = require("doom-reactive-state")
+
+const App = () => {
+  const [count, setCount] = signal(0)
+
+  const onclick = () => setCount(count() + 1)
+
+  return Div([
+    H2(['Count: ', Span(d`${count}`)]),
+    Button({ onclick }, 'increment'),
+  ])
+}
+
+document.body.appendChild(App())
+```
+
+The components are plain functions that return real DOM elements. When `count` changes, **only the text inside the `Span` is updated**: `App` doesn't run again.
+
 Please <script type="IN/Share" alt="share" data-url="{{site.url}}{{page.url}}"></script> **this article on LinkedIn and tag me** if you want to start a public conversation on this topic, or [**contact me**](/contact) if you prefer to talk about it privately.
 
 ## Why build it
@@ -21,6 +42,48 @@ I picked up again a project I had started at the end of 2022: a library like Rea
 Two things in React never convinced me. The **whole component re-renders on every state change**. And when I declare an `effect` I have to **list all its dependencies by hand** in a second parameter. I thought there could be a simpler approach.
 
 By experimenting I ended up going in a direction very close to SolidJS. Only later I found two articles that explain the concept of reactivity really well: [a hands-on introduction to fine-grained reactivity](https://dev.to/ryansolid/a-hands-on-introduction-to-fine-grained-reactivity-3ndf) and [building a reactive library from scratch](https://dev.to/ryansolid/building-a-reactive-library-from-scratch-1i0p).
+
+## How it works
+The core is surprisingly small. This is a simplified version of `signal` and `effect`:
+
+```javascript
+let currentSubscriber = null
+const subscriptions = new Map() // signal -> its subscribers
+
+function subscribersOf(signal) {
+  if (!subscriptions.has(signal)) subscriptions.set(signal, new Set())
+  return subscriptions.get(signal)
+}
+
+function signal(initial) {
+  let value = initial
+  const s = {
+    get() {
+      if (currentSubscriber) subscribersOf(s).add(currentSubscriber)
+      return value
+    },
+    set(next) {
+      value = next
+      subscribersOf(s).forEach((subscriber) => subscriber())
+    },
+  }
+  return [s.get, s.set]
+}
+
+function effect(fn) {
+  const subscriber = () => {
+    currentSubscriber = subscriber
+    try { fn() } finally { currentSubscriber = null }
+  }
+  subscriber()
+}
+```
+
+The trick is in `get`. While an effect runs, it is the `currentSubscriber`. Every signal it reads **registers it as a subscriber**. When a signal changes, `set` runs again all the effects that read it.
+
+That's why **an effect doesn't need a list of dependencies**: running it once is enough to discover which signals it reads. And that's how the DOM gets updated: each reactive property or text of an element is wrapped in its own small effect, so a change touches **only that node**, never the whole component.
+
+This is also where the JavaScript fundamentals came back. The value lives in a **closure**, and in the real library `get` and `set` use **`this`** to know which signal is being read or written. The real code also handles derived signals, and it doesn't run again the effect that is setting the value.
 
 ## Starting from zero
 I kept the GitHub repository from the first attempt, but **I deleted everything** and started again. There is even a commit called "cleanup the project. Restart from scratch.".
@@ -57,5 +120,7 @@ There is still a lot to improve. For example, I left out:
 Still, I am very happy with what I discovered along the way. I didn't build this library to replace React or SolidJS: I built it to **understand how they work**. Now I know what happens behind a signal, why an effect can find its dependencies on its own, and what it takes to ship a library to npm. That is the real value of reinventing the wheel.
 
 If you look at the [repository](https://github.com/AlessioCoser/doom-reactive-state) and have suggestions on how to improve something, write to me 🙏🏽 so we can compare notes, and maybe I'll learn something else!
+
+**Update (September 2025):** version 1.6.0 adds **conditional rendering** with `If`, one of the missing pieces above, and **reactive lists** with `For`, backed by a new keyed reconciliation algorithm. You can find them documented in the [readme](https://github.com/AlessioCoser/doom-reactive-state#readme).
 
 Please let me know your opinion <br /><script type="IN/Share" alt="share" data-url="{{site.url}}{{page.url}}"></script> this article on LinkedIn and tag me if you find it interesting.
