@@ -144,30 +144,47 @@ def framework():
     return svg(s)
 
 # ORM ------------------------------------------------------------------------
+def entity_card(x, y, w, h, title, fields):
+    s = card(x, y, w, h)
+    s += f'<path d="M{x},{y+46} H{x+w}" stroke="{OL}" stroke-width="{SW}"/>'
+    s += text(x + w/2, y + 32, title, 22, font=SANS, weight=700, anchor="middle")
+    for i, f in enumerate(fields):
+        s += text(x + 20, y + 82 + i * 32, f, 17)
+    return s
+
+def sticker(x, y, label, fill, angle):
+    w = 18 + len(label) * 10.4
+    return (f'<g transform="rotate({angle} {x + w/2} {y + 17})">'
+            f'<rect x="{x+4}" y="{y+5}" width="{w}" height="34" rx="4" fill="rgba(0,0,0,.18)"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="4" fill="{fill}" stroke="{OL}" stroke-width="3"/>'
+            + text(x + w/2, y + 23, label, 16, weight=700, anchor="middle") + '</g>')
+
+def cylinder(cx, top, w, h, fill="#9fe3ff"):
+    rx, ry = w / 2, 14
+    return (f'<path d="M{cx-rx},{top} V{top+h} A{rx},{ry} 0 0 0 {cx+rx},{top+h} V{top}" fill="{fill}" stroke="{OL}" stroke-width="{SW}"/>'
+            f'<ellipse cx="{cx}" cy="{top}" rx="{rx}" ry="{ry}" fill="{CREAM}" stroke="{OL}" stroke-width="{SW}"/>')
+
 def orm():
     s = bg("#8e569d", 2)
-    s += card(60, 95, 200, 190)
-    s += f'<path d="M60,141 H260" stroke="{OL}" stroke-width="{SW}"/>'
-    s += text(160, 127, "User", 22, font=SANS, weight=700, anchor="middle")
-    for i, f in enumerate(["id: Int", "name: String", "email: String"]):
-        s += text(80, 178 + i * 32, f, 17)
-    # table
-    s += card(470, 95, 200, 190)
-    s += f'<path d="M470,141 H670 M470,189 H670 M470,237 H670 M540,141 V285" stroke="{OL}" stroke-width="3"/>'
-    s += f'<path d="M470,141 H670" stroke="{OL}" stroke-width="{SW}"/>'
-    s += text(570, 127, "users", 22, font=SANS, weight=700, anchor="middle")
-    for i, (a, b) in enumerate([("1", "Ada"), ("2", "Linus"), ("3", "Grace")]):
-        s += text(505, 172 + i * 48, a, 17, anchor="middle") + text(556, 172 + i * 48, b, 17)
-    # arrow with SQL
-    s += f'<path d="M282,215 H448" stroke="#fff" stroke-width="7" stroke-linecap="round"/>'
-    s += f'<path d="M434,201 L452,215 L434,229" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
-    s += f'<rect x="320" y="234" width="90" height="34" rx="17" fill="{YEL}" stroke="{OL}" stroke-width="4"/>'
-    s += text(365, 257, "SQL", 18, weight=700, anchor="middle")
-    # tangled ORM knot, crossed out
-    knot = "M310,150 c20,-40 60,-10 40,15 c-20,25 -50,-5 -20,-25 c30,-20 70,10 45,30 c-25,20 -40,-20 -5,-30 c25,-5 40,15 30,25"
-    s += f'<path d="{knot}" fill="none" stroke="{CREAM}" stroke-width="5" stroke-linecap="round" opacity=".85"/>'
-    s += f'<path d="M300,115 L425,190" stroke="{RED}" stroke-width="8" stroke-linecap="round"/>'
-    s += sparkle(690, 330, 10, op=.5) + sparkle(40, 50, 12, op=.6)
+    fields = ["id: Int", "name: String", "email: String"]
+    # domain coupled to the ORM
+    s += entity_card(45, 85, 215, 200, "User", fields)
+    s += sticker(30, 72, "@Entity", YEL, -9)
+    s += sticker(150, 118, "@Table", "#ffd2c4", 7)
+    s += sticker(110, 165, "@Id", "#c8f0c0", -6)
+    s += sticker(60, 212, "@Column", "#9fe3ff", 5)
+    s += sticker(150, 250, "@GeneratedValue", CREAM, -4)
+    # arrow
+    s += f'<path d="M290,170 H335" stroke="#fff" stroke-width="8" stroke-linecap="round"/>'
+    s += f'<path d="M322,154 L340,170 L322,186" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'
+    # clean domain + adapter + db
+    s += entity_card(365, 70, 190, 165, "User", fields)
+    s += f'<path d="M460,235 V282 M555,302 H598" stroke="#fff" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>'
+    s += f'<rect x="372" y="282" width="176" height="40" rx="20" fill="{YEL}" stroke="{OL}" stroke-width="4"/>'
+    s += text(460, 308, "UserRepository", 16, weight=700, anchor="middle")
+    s += cylinder(650, 250, 90, 80)
+    s += text(650, 306, "SQL", 18, weight=700, anchor="middle")
+    s += sparkle(690, 70, 12, op=.6) + sparkle(600, 170, 9, op=.5)
     return svg(s)
 
 items = {
