@@ -25,7 +25,3 @@ Colors: `blue`, `orange`, `green`, `yellow`, `purple`, `plum`.
 ## CV
 
 The PDF is `assets/cv/alessio-coser-cv.pdf`, generated from the curriculum repository.
-
-## Post illustrations
-
-See `_tools/illustrations/README.md`.
