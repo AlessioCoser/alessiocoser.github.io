@@ -308,18 +308,6 @@ body {}
   color: inherit;
   text-decoration: underline;
 }
-.cta-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 2rem;
-  background:
-    radial-gradient(circle at 95% 50%, rgba(231, 179, 77, .35), transparent 40%),
-    var(--c-soft);
-}
-
 /* Experience timeline */
 .timeline {
   list-style: none;
