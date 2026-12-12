@@ -33,42 +33,42 @@ layout: default
   <h2 class="section-title">How I help teams</h2>
   <p class="section-intro">I work hands-on with engineering teams, writing code alongside them, to deliver high-value software faster.</p>
   <div class="row">
-    <div class="col-md-6 col-lg-4 mb-4">
+    <div class="col-md-6 col-lg-4 mb-4 feature-col">
       <div class="feature h-100">
         <span class="feature-icon feature-purple">{% include icon.html name="lightning-charge-fill" %}</span>
         <h3 class="h5">Ship faster with XP and AI</h3>
         <p class="mb-0">I adapt XP practices to AI-driven development: the practices change, the goal stays the same, short feedback loops and software that is easy to change.</p>
       </div>
     </div>
-    <div class="col-md-6 col-lg-4 mb-4">
+    <div class="col-md-6 col-lg-4 mb-4 feature-col">
       <div class="feature h-100">
         <span class="feature-icon feature-yellow">{% include icon.html name="robot" %}</span>
         <h3 class="h5">Bring AI into your product</h3>
         <p class="mb-0">I build applications with AI inside: MCP servers, agents and multi-agent workflows that mix agent and deterministic steps where reliability matters.</p>
       </div>
     </div>
-    <div class="col-md-6 col-lg-4 mb-4">
+    <div class="col-md-6 col-lg-4 mb-4 feature-col">
       <div class="feature h-100">
         <span class="feature-icon feature-orange">{% include icon.html name="kanban-fill" %}</span>
         <h3 class="h5">Build what the business needs</h3>
         <p class="mb-0">I start from the business problem and work with product and business people, using Event Storming, story mapping and product discovery to shape both the product and its architecture.</p>
       </div>
     </div>
-    <div class="col-md-6 col-lg-4 mb-4">
+    <div class="col-md-6 col-lg-4 mb-4 feature-col">
       <div class="feature h-100">
         <span class="feature-icon feature-blue">{% include icon.html name="diagram-3-fill" %}</span>
         <h3 class="h5">Evolutionary architectures</h3>
         <p class="mb-0">I keep the architecture easy to change, evolving it with the domain through small, safe steps instead of big rewrites.</p>
       </div>
     </div>
-    <div class="col-md-6 col-lg-4 mb-4">
+    <div class="col-md-6 col-lg-4 mb-4 feature-col">
       <div class="feature h-100">
         <span class="feature-icon feature-plum">{% include icon.html name="people-fill" %}</span>
         <h3 class="h5">Shape teams around products</h3>
         <p class="mb-0">Socio-technical workshops, cross-functional teams and Dynamic Reteaming, so the organization adapts as business priorities shift.</p>
       </div>
     </div>
-    <div class="col-md-6 col-lg-4 mb-4">
+    <div class="col-md-6 col-lg-4 mb-4 feature-col">
       <div class="feature h-100">
         <span class="feature-icon feature-green">{% include icon.html name="mortarboard-fill" %}</span>
         <h3 class="h5">Grow developers' skills</h3>
@@ -84,18 +84,12 @@ layout: default
 <section class="home-section">
   <h2 class="section-title">Talks, workshops &amp; training</h2>
   <div class="row">
-    {% assign shown = 0 %}
-    {% for item in site.data.talks.workshops %}{% if item.featured and shown < 3 %}{% assign shown = shown | plus: 1 %}
-    <div class="col-md-4 mb-4">{% assign variant = shown | modulo: 3 %}{% include talk-card.html item=item type="workshop" variant=variant %}</div>
-    {% endif %}{% endfor %}
-    {% for item in site.data.talks.talks %}{% if item.featured and shown < 3 %}{% assign shown = shown | plus: 1 %}
-    <div class="col-md-4 mb-4">{% assign variant = shown | modulo: 3 %}{% include talk-card.html item=item type="talk" variant=variant %}</div>
-    {% endif %}{% endfor %}
-  </div>
-  <div class="row">
-    {% for item in site.data.talks.training limit: 3 %}{% assign variant = forloop.index0 | modulo: 3 %}
-    <div class="col-md-4 mb-4">{% include talk-card.html item=item type="training" variant=variant %}</div>
-    {% endfor %}
+    {% assign w = site.data.talks.workshops | where: "featured", true | first %}
+    {% assign t = site.data.talks.talks | where: "featured", true | first %}
+    {% assign tr = site.data.talks.training | where: "featured", true | first %}
+    <div class="col-md-4 mb-4">{% include talk-card.html item=w type="workshop" variant=0 %}</div>
+    <div class="col-md-4 mb-4">{% include talk-card.html item=t type="talk" variant=1 %}</div>
+    <div class="col-md-4 mb-4">{% include talk-card.html item=tr type="training" variant=2 %}</div>
   </div>
   <a class="more-link" href="{{ site.baseurl }}/talks/">All talks &amp; training &rarr;</a>
 </section>

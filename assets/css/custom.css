@@ -340,3 +340,37 @@ a.contact-card:hover {
 .article-post a.contact-card:hover {
   box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
 }
+
+/* Mobile
+================================================== */
+@media (max-width: 767px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+  }
+  .home-hero {
+    padding: 1.75rem 1.25rem;
+  }
+  .feature-col {
+    margin-bottom: .75rem !important;
+  }
+  .feature {
+    display: flex;
+    align-items: center;
+    padding: .9rem 1rem;
+  }
+  .feature .feature-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
+    margin: 0 1rem 0 0;
+  }
+  .feature h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+  .feature p {
+    display: none;
+  }
+}
