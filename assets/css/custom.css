@@ -223,6 +223,16 @@ body {}
 .talk-logo:nth-child(2) {
   transform: rotate(5deg);
 }
+.talk-logos-3 {
+  height: 36%;
+  gap: 3%;
+}
+.talk-logo:nth-child(3) {
+  transform: rotate(-2deg);
+}
+.talk-card:hover .talk-logo:nth-child(3) {
+  transform: rotate(0deg) scale(1.04);
+}
 .talk-card:hover .talk-logo {
   transform: rotate(-1deg) scale(1.04);
 }
