@@ -53,6 +53,7 @@ talks:
     events: Incontro DevOps Italia
     logos:
       - assets/images/events/idi.png
+    year: 2017
 
 workshops:
   - title: Hexagonal Architecture in the frontend. Yes, you can!
