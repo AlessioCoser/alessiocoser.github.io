@@ -37,7 +37,7 @@ The components are plain functions that return real DOM elements. When `count` c
 Please <script type="IN/Share" alt="share" data-url="{{site.url}}{{page.url}}"></script> **this article on LinkedIn and tag me** if you want to start a public conversation on this topic, or [**contact me**](/contact) if you prefer to talk about it privately.
 
 ## Why build it
-I picked up again a project I had started at the end of 2022: a library like React or SolidJS to build reactive web applications. I had turned that first attempt into a workshop, *Reinvent the wheel: React from scratch*, at the Working Software Conference. People were really interested, and that made me want to do it again.
+I picked up again a project I had started at the end of 2022: a library like React or SolidJS to build reactive web applications. I was preparing a workshop based on that first attempt, *Reinvent the wheel: React from scratch*, for the Working Software Conference 2024, and it made me want to do it all over again.
 
 Two things in React never convinced me. The **whole component re-renders on every state change**. And when I declare an `effect` I have to **list all its dependencies by hand** in a second parameter. I thought there could be a simpler approach.
 
