@@ -136,6 +136,7 @@ body {}
 .feature-green { background: var(--c-green); }
 .feature-yellow { background: var(--c-yellow); }
 .feature-purple { background: var(--c-purple); }
+.feature-plum { background: var(--c-plum); }
 
 .feature {
   padding: 1.75rem;
