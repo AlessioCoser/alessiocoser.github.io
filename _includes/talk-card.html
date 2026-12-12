@@ -10,7 +10,11 @@
   {% else %}
   <div class="talk-cover talk-cover-{{ type }} talk-cover-v{{ include.variant | default: 0 }} rounded mb-3">
     <span class="talk-type">{{ label }}</span>
+    {% if item.logo %}
+    <span class="talk-logo"><img src="{{ site.baseurl }}/{{ item.logo }}" alt="{{ item.events }}"></span>
+    {% else %}
     <span class="talk-icon">{% include icon.html name=icon %}</span>
+    {% endif %}
   </div>
   {% endif %}
   <div class="card-block">
