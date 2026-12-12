@@ -185,14 +185,18 @@ body {}
 .talk-grid .talk-cover {
   aspect-ratio: 16 / 7;
 }
-.talk-grid .talk-icon {
-  font-size: 3rem;
-}
 .talk-icon {
-  font-size: 4rem;
+  display: flex;
+  align-items: center;
+  height: 48%;
   color: #fff;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .15));
   transition: transform .3s;
+}
+.talk-icon .bi {
+  width: auto;
+  height: 100%;
+  vertical-align: 0;
 }
 .talk-logos {
   display: flex;
