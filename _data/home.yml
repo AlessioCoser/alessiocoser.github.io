@@ -24,10 +24,10 @@ help:
       icon: lightning-charge-fill
       color: purple
       text: "I adapt XP practices to AI-driven development: the practices change, the goal stays the same, short feedback loops and software that is easy to change."
-    - title: Bring AI into your product
+    - title: Build products with AI inside
       icon: robot
       color: yellow
-      text: "I build applications with AI inside: MCP servers, agents and multi-agent workflows that mix agent and deterministic steps where reliability matters."
+      text: "Connecting AI to real systems: MCP servers, agents and multi-agent workflows that mix agent and deterministic steps where reliability matters."
     - title: Build what the business needs
       icon: kanban-fill
       color: orange
