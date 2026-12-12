@@ -194,6 +194,27 @@ body {}
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .15));
   transition: transform .3s;
 }
+.talk-logo {
+  display: block;
+  height: 64%;
+  aspect-ratio: 4 / 3;
+  padding: 6px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 4px 6px 0 rgba(0, 0, 0, .15);
+  transform: rotate(-4deg);
+  transition: transform .3s;
+}
+.talk-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+}
+.talk-card:hover .talk-logo {
+  transform: rotate(-1deg) scale(1.04);
+}
 .talk-card:hover .talk-icon {
   transform: scale(1.08) rotate(-4deg);
 }

@@ -1,5 +1,6 @@
 # Same content as the "Speaker & Trainer" section of the CV.
 # Optional fields per entry: year, description, image (e.g. assets/images/talks/wsc-2025.jpg),
+# logo (event logo shown as a sticker on the cover, e.g. assets/images/events/wsc.png),
 # links (list of {title, url}), featured (shown on the home page, one per type).
 
 page:
@@ -32,6 +33,7 @@ community:
 talks:
   - title: Trunk Based Development is a social matter
     events: Working Software Conference 2023, XPUG Milano, XPUG Trento
+    logo: assets/images/events/wsc.png
     year: 2023
     featured: true
   - title: eXtreme Collaborative Codebase
@@ -46,6 +48,7 @@ talks:
 workshops:
   - title: Hexagonal Architecture in the frontend. Yes, you can!
     events: Working Software Conference 2025 (in Italian)
+    logo: assets/images/events/wsc.png
     year: 2025
     featured: true
     links:
@@ -53,6 +56,7 @@ workshops:
         url: https://github.com/AlessioCoser/react-hexagonal-architecture-workshop-wsc-2025
   - title: "Reinvent the wheel: React from scratch"
     events: Working Software Conference 2024
+    logo: assets/images/events/wsc.png
     year: 2024
 
 training:
