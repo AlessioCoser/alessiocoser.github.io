@@ -446,3 +446,13 @@ a.contact-card:hover {
 @media (max-width: 767.98px) {
   .about-experience { margin-top: 3rem; }
 }
+
+/* Top menu: current page underlined, tighter links between tablet and desktop */
+.navbar .nav-link { white-space: nowrap; }
+.navbar .nav-link.active span {
+  border-bottom: 3px solid var(--c-yellow);
+  padding-bottom: 2px;
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .navbar .nav-link.px-3 { padding-left: .5rem !important; padding-right: .5rem !important; }
+}

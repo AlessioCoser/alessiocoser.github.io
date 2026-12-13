@@ -29,7 +29,7 @@
 <!-- Menu Navigation
 ================================================== -->
 <div class="navigation-wrap start-header start-style">
-    <nav class="navbar navbar-expand-lg">
+    <nav class="navbar navbar-expand-md">
         <div class="container">
 
           <a class="navbar-brand text-dark font-weight-bold big d-flex align-items-center" href="{{site.baseurl}}/">
@@ -60,8 +60,14 @@
           <div class="collapse navbar-collapse" id="navbarResponsive">
             <ul class="navbar-nav ml-auto font-weight-bold d-flex align-items-center">
               {% for item in site.data.menus.topmenu %}
+              {% assign item_url = item.url | prepend: "/" %}
+              {% assign current = false %}
+              {% if item.class == nil %}
+                {% if page.url == item_url %}{% assign current = true %}{% endif %}
+                {% if item.url == "blog/" and page.layout == "post" %}{% assign current = true %}{% endif %}
+              {% endif %}
               <li class="nav-item">
-                <a class="nav-link px-3 {% if item.class %}{{item.class}}{% endif %}" href="{% unless item.external %}{{site.baseurl}}/{% endunless %}{{item.url}}" alt="{{item.title}}">{{item.title}}</a>
+                <a class="nav-link px-3 {% if item.class %}{{item.class}}{% endif %}{% if current %} active{% endif %}" href="{% unless item.external %}{{site.baseurl}}/{% endunless %}{{item.url}}"{% if current %} aria-current="page"{% endif %}><span>{{item.title}}</span></a>
               </li>
               {% endfor %}
             </ul>
