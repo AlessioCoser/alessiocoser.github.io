@@ -457,7 +457,7 @@ a.contact-card:hover {
 }
 
 /* Top menu brand: photo and name. Social icons hidden where the menu is tight */
-.brand-name { color: #111 !important; font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
+.brand-name { color: #111 !important; font-size: 1.2rem; font-weight: 700; letter-spacing: -.01em; }
 .brand-name span { position: relative; top: 1px; }
 .brand-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-right: .6rem; }
 .nav-social-sep { margin: 0 .75rem 0 .25rem; color: #333; }
@@ -467,7 +467,7 @@ a.contact-card:hover {
 /* Next to the menu links: photo and icons centred on the links' text, name on their baseline */
 @media (min-width: 768px) {
   .navbar-brand, .nav-social { position: relative; top: -2px; }
-  .brand-name span { top: 0; }
+  .brand-name span { top: 1px; }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
   .nav-social { display: none !important; }
