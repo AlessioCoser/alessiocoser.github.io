@@ -2,6 +2,7 @@
 layout: post
 title:  "Escaping the magics of the frameworks: 5. The framework"
 author: alessio
+tags: [Kotlin, Spring Boot, Frameworks]
 categories: [ frameworks, springboot, jvm, kotlin, annotations, javalin, library ]
 image: assets/images/posts/escaping-the-magics-5-the-framework.png
 ---

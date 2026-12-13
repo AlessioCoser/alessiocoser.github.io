@@ -10,7 +10,7 @@
         <div class="metafooter">
             <div class="wrapfooter small d-flex align-items-center">
                 <span class="author-meta">
-                  <span class="post-date">{{ post.date | date_to_string }}</span>
+                  <span class="post-date">{{ post.date | date_to_string }}</span> {% include post-tags.html tags=post.tags %}
                 </span>
                 <div class="clearfix"></div>
             </div>

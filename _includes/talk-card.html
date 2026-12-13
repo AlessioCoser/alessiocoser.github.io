@@ -2,25 +2,12 @@
 {% assign type = include.type | default: "talk" %}
 {% assign label = site.data.talks.types[type].label %}
 {% assign icon = site.data.talks.types[type].icon %}
-<div class="card talk-card h-100">
-  {% if item.image %}
-  <div class="talk-cover rounded mb-3" style="background-image: url('{{ site.baseurl }}/{{ item.image }}')">
-    <span class="talk-type">{{ label }}</span>
-  </div>
-  {% else %}
-  <div class="talk-cover talk-cover-{{ type }} talk-cover-v{{ include.variant | default: 0 }} rounded mb-3">
-    <span class="talk-type">{{ label }}</span>
-    {% if item.logos %}
-    <span class="talk-logos talk-logos-{{ item.logos.size }}">{% for logo in item.logos %}<span class="talk-logo"><img src="{{ site.baseurl }}/{{ logo }}" alt=""></span>{% endfor %}</span>
-    {% else %}
-    <span class="talk-icon">{% include icon.html name=icon %}</span>
-    {% endif %}
-  </div>
-  {% endif %}
-  <div class="card-block">
-    <h3 class="card-title h5 serif-font mb-2">{{ item.title }}</h3>
-    <p class="text-muted small mb-2">{{ item.events }}</p>
-    {% if item.description %}<p class="small mb-2">{{ item.description }}</p>{% endif %}
+<div class="talk-row">
+  <div class="talk-badge talk-badge-{{ type }}">{% include icon.html name=icon %}<span>{{ label }}</span></div>
+  <div>
+    <h3 class="serif-font mb-1">{{ item.title }}</h3>
+    <p class="text-muted small mb-1">{{ item.events }}</p>
+    {% if item.description %}<p class="small mb-1">{{ item.description }}</p>{% endif %}
     <div class="talk-meta">
       {% if item.year %}<span class="talk-year">{{ item.year }}</span>{% endif %}
       {% for link in item.links %}<a class="talk-link" href="{{ link.url }}" target="_blank" rel="noopener">{{ link.title }} {% include icon.html name="box-arrow-up-right" %}</a>{% endfor %}

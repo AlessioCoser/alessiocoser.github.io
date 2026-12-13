@@ -2,6 +2,7 @@
 layout: post
 title:  "Escaping the magics of the frameworks: 1. Configuration"
 author: alessio
+tags: [Kotlin, Spring Boot, Frameworks]
 categories: [ frameworks, springboot, jvm, kotlin, annotations, configuration ]
 image: assets/images/posts/escaping-the-magics-1-configuration.png
 ---

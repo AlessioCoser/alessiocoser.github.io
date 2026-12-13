@@ -2,6 +2,7 @@
 layout: post
 title:  "Why I avoid ORMs"
 author: alessio
+tags: [Kotlin, Hibernate, Architecture]
 categories: [ orm, kotlin, jvm, hibernate ]
 image: assets/images/posts/why-i-avoid-orms.png
 ---

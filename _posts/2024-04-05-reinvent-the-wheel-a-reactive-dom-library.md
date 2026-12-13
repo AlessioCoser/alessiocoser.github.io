@@ -2,6 +2,7 @@
 layout: post
 title:  "Reinvent the wheel: a reactive DOM library"
 author: alessio
+tags: [TypeScript, JavaScript, Reactivity]
 categories: [ framework, library, react, solidjs, javascript, typescript, nodejs, npm, reactivity ]
 image: assets/images/posts/reinvent-the-wheel-a-reactive-dom-library.png
 ---

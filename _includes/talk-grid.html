@@ -1,5 +1,5 @@
 <div class="row talk-grid">
-  {% for item in include.items %}{% assign variant = forloop.index0 | modulo: 3 %}
-  <div class="col-md-6 col-lg-4 mb-4">{% include talk-card.html item=item type=include.type variant=variant %}</div>
+  {% for item in include.items %}
+  <div class="col-md-6 col-lg-4 mb-4">{% include talk-card.html item=item type=include.type %}</div>
   {% endfor %}
 </div>
