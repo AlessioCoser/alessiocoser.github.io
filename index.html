@@ -30,14 +30,14 @@ layout: default
 <div class="row">
 <!-- Experience
 ================================================== -->
-<section class="home-section col-12 col-lg-7 order-1">
+<section class="home-section col-12 col-md-7 order-1">
   <h2 class="section-title">{{ home.experience.title }}</h2>
   {% include experience-timeline.html limit=home.experience.count summary=true more=true %}
 </section>
 
 <!-- Writing: latest posts
 ================================================== -->
-<section class="home-section col-12 col-lg-5 order-3 order-lg-2">
+<section class="home-section col-12 col-md-5 order-3 order-md-2">
   <h2 class="section-title">{{ home.posts.title }}</h2>
   <ul class="post-list">
     {% for post in site.posts limit: home.posts.count %}
@@ -52,7 +52,7 @@ layout: default
 
 <!-- What I bring to the team
 ================================================== -->
-<section class="home-section col-12 order-2 order-lg-3">
+<section class="home-section col-12 order-2 order-md-3">
   <h2 class="section-title">{{ home.help.title }}</h2>
   <ul class="help-list">
     {% for item in home.help.items %}
@@ -76,7 +76,7 @@ layout: default
       {% assign group_key = parts[0] %}{% assign type = parts[1] %}
       {% assign item = site.data.talks[group_key] | where: "featured", true | first %}
       {% if item %}
-      <div class="col-md-4 mb-4">{% include talk-card.html item=item type=type %}</div>
+      <div class="col-lg-4 mb-4">{% include talk-card.html item=item type=type %}</div>
       {% endif %}
     {% endfor %}
   </div>
