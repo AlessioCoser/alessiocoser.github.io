@@ -32,8 +32,7 @@ layout: default
 ================================================== -->
 <section class="home-section col-12 col-lg-7 order-1">
   <h2 class="section-title">{{ home.experience.title }}</h2>
-  {% include experience-timeline.html limit=home.experience.count summary=true %}
-  <a class="more-link" href="{{ site.baseurl }}/about-me/">{{ home.experience.more_link }} &rarr;</a>
+  {% include experience-timeline.html limit=home.experience.count summary=true more=true %}
 </section>
 
 <!-- Writing: latest posts

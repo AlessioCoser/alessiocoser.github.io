@@ -381,3 +381,38 @@ a.contact-card:hover {
   height: 20px;
   margin: 0 4px;
 }
+
+/* Home: the timeline continues into earlier roles */
+.timeline-continues:before {
+  bottom: 52px;
+}
+.timeline-more {
+  color: #999;
+}
+.timeline-more:before {
+  content: "";
+  position: absolute;
+  left: calc(-1.75rem + 7px);
+  top: -52px;
+  height: 46px;
+  border-left: 2px dashed #e6e0ee;
+}
+.timeline-more .timeline-period {
+  color: #aaa;
+}
+.timeline-more .timeline-dot {
+  width: 8px;
+  height: 8px;
+  left: calc(-1.75rem + 4px);
+  border: 0;
+  background: #d9d0e6;
+  box-shadow: none !important;
+}
+.timeline-more .timeline-dot:nth-child(2) { top: 18px; }
+.timeline-more .timeline-dot:nth-child(3) { top: 30px; }
+.timeline-more {
+  padding-bottom: 0;
+}
+.timeline-more .more-link {
+  color: #222;
+}
