@@ -9,7 +9,7 @@
   {% endfor %}
   {% if include.more %}{% assign earlier = site.data.experience | slice: include.limit, 100 %}{% if earlier.size > 0 %}
   <li class="timeline-item timeline-more">
-    <span class="timeline-dot"></span><span class="timeline-dot"></span><span class="timeline-dot"></span>
+    <span class="timeline-dot"></span><span class="timeline-dot"></span><span class="timeline-dot"></span><span class="timeline-dot"></span><span class="timeline-dot"></span>
     <div class="timeline-period">{{ earlier.last.period | split: " " | first }} – {{ earlier.first.period | split: " " | last }}</div>
     <a class="timeline-title more-link" href="{{ site.baseurl }}/about-me/">{{ earlier.size }} earlier roles &rarr;</a>
   </li>
