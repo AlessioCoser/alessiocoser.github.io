@@ -1,14 +1,11 @@
-# Same content as the "Speaker & Trainer" section of the CV.
+# Talks and workshops from the "Speaker & Trainer" section of the CV (training stays only in the CV).
 # Optional fields per entry: year, description,
 # logos (event logos, kept for reference: the compact list doesn't show them),
-# links (list of {title, url}), featured (shown on the home page, one per type).
+# links (list of {title, url}).
 
 page:
-  title: Talks & Training
-  intro: I share what I learn on teams at conferences, user groups and in training courses.
-  workshops_title: Workshops
-  talks_title: Talks
-  training_title: Training
+  title: Talks & Workshops
+  intro: I share what I learn on teams at conferences and user groups.
 
 # Label and icon shown on the card cover, by type.
 types:
@@ -18,9 +15,6 @@ types:
   workshop:
     label: Workshop
     icon: laptop-fill
-  training:
-    label: Training
-    icon: easel2-fill
 
 community:
   name: XPUG Trento
@@ -29,52 +23,48 @@ community:
   logo: assets/images/events/xpug-trento-round.png
   url: https://xpugtn.github.io
 
+# Talks and workshops in one list, newest first (keep it in this order by hand).
+# type: talk or workshop. The home page shows the first three.
 talks:
+  - title: Hexagonal Architecture in the frontend. Yes, you can!
+    type: workshop
+    events: Working Software Conference 2025 (in Italian)
+    logos:
+      - assets/images/events/wsc.png
+    year: 2025
+    links:
+      - title: Workshop repo
+        url: https://github.com/AlessioCoser/react-hexagonal-architecture-workshop-wsc-2025
+  - title: "Reinvent the wheel: React from scratch"
+    type: workshop
+    events: Working Software Conference 2024
+    logos:
+      - assets/images/events/wsc.png
+    year: 2024
   - title: Trunk Based Development is a social matter
+    type: talk
     events: Working Software Conference 2023, XPUG Milano, XPUG Trento
     logos:
       - assets/images/events/wsc.png
       - assets/images/events/xpug-milano.png
       - assets/images/events/xpug-trento.png
     year: 2023
-    featured: true
   - title: eXtreme Collaborative Codebase
+    type: talk
     events: XPUG Bergamo
     logos:
       - assets/images/events/xpug-bergamo.png
     year: 2023
   - title: A Journey to Microservices Architecture
+    type: talk
     events: Agile Venture Firenze
     logos:
       - assets/images/events/agile-venture-firenze.png
     year: 2019
   - title: Si fa presto a dire Serverless
+    type: talk
     events: Incontro DevOps Italia
     logos:
       - assets/images/events/idi.png
     year: 2017
 
-workshops:
-  - title: Hexagonal Architecture in the frontend. Yes, you can!
-    events: Working Software Conference 2025 (in Italian)
-    logos:
-      - assets/images/events/wsc.png
-    year: 2025
-    featured: true
-    links:
-      - title: Workshop repo
-        url: https://github.com/AlessioCoser/react-hexagonal-architecture-workshop-wsc-2025
-  - title: "Reinvent the wheel: React from scratch"
-    events: Working Software Conference 2024
-    logos:
-      - assets/images/events/wsc.png
-    year: 2024
-
-training:
-  - title: Clean Code that Works
-    events: Delivered at XPeppers
-    featured: true
-  - title: Microservices Architecture
-    events: Delivered at XPeppers
-  - title: Rethinking Agility
-    events: Delivered at QMates

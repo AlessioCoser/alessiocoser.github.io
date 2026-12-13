@@ -1,5 +1,6 @@
 <div class="row talk-grid">
   {% for item in include.items %}
-  <div class="col-md-6 col-lg-4 mb-4">{% include talk-card.html item=item type=include.type %}</div>
+  {% assign item_type = item.type | default: include.type %}
+  <div class="col-md-6 col-lg-4 mb-4">{% include talk-card.html item=item type=item_type %}</div>
   {% endfor %}
 </div>

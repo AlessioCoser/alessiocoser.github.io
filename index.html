@@ -70,14 +70,8 @@ layout: default
 <section class="home-section">
   <h2 class="section-title">{{ home.talks.title }}</h2>
   <div class="row">
-    {% assign groups = "workshops:workshop,talks:talk,training:training" | split: "," %}
-    {% for group in groups %}
-      {% assign parts = group | split: ":" %}
-      {% assign group_key = parts[0] %}{% assign type = parts[1] %}
-      {% assign item = site.data.talks[group_key] | where: "featured", true | first %}
-      {% if item %}
-      <div class="col-lg-4 mb-4">{% include talk-card.html item=item type=type %}</div>
-      {% endif %}
+    {% for item in site.data.talks.talks limit: 3 %}
+    <div class="col-lg-4 mb-4">{% include talk-card.html item=item type=item.type %}</div>
     {% endfor %}
   </div>
   <a class="more-link" href="{{ site.baseurl }}/talks/">{{ home.talks.more_link }} &rarr;</a>

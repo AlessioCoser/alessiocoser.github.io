@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Talks & Training
+title: Talks & Workshops
 permalink: "/talks/"
 ---
 {% comment %}All texts of this page are in _data/talks.yml.{% endcomment %}
@@ -15,12 +15,5 @@ permalink: "/talks/"
   <div>{{ t.community.role }} of {% if t.community.url %}<a href="{{ t.community.url }}" target="_blank" rel="noopener"><strong>{{ t.community.name }}</strong></a>{% else %}<strong>{{ t.community.name }}</strong>{% endif %} since {{ t.community.since }}.</div>
 </div>
 
-<h2 class="mb-4">{{ t.page.workshops_title }}</h2>
-{% include talk-grid.html items=t.workshops type="workshop" %}
-
-<h2 class="mb-4 mt-3">{{ t.page.talks_title }}</h2>
-{% include talk-grid.html items=t.talks type="talk" %}
-
-<h2 class="mb-4 mt-3">{{ t.page.training_title }}</h2>
-{% include talk-grid.html items=t.training type="training" %}
+{% include talk-grid.html items=t.talks %}
 

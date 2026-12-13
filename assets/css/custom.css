@@ -139,7 +139,7 @@ body {}
 .feature-plum { background: var(--c-plum); }
 
 
-/* Talks, workshops & training: compact list */
+/* Talks and workshops: compact list */
 .talk-row {
   display: flex;
   gap: 14px;
@@ -170,7 +170,6 @@ body {}
 }
 .talk-badge-talk { background: var(--c-blue); }
 .talk-badge-workshop { background: var(--c-orange); }
-.talk-badge-training { background: var(--c-green); }
 .talk-row h3 {
   font-size: 1.05rem;
   font-weight: 700;

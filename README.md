@@ -9,7 +9,7 @@ Texts live in data files: change them there, not in the HTML.
 | What | Where |
 |---|---|
 | Home: hero, "How I help teams" cards, section titles | `_data/home.yml` |
-| Talks, workshops, training (and which ones show on the home) | `_data/talks.yml` |
+| Talks and workshops (the home shows the three most recent) | `_data/talks.yml` |
 | Experience timeline | `_data/experience.yml` |
 | About page text | `pages/about.md` (Markdown) |
 | About page extras (titles, button) | `_data/about.yml` |
