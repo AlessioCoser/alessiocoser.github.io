@@ -4,7 +4,6 @@ cv: /assets/cv/alessio-coser-cv.pdf
 timezone: UTC
 baseurl: ""
 permalink: "/:title/"
-logo: 'assets/images/logo.png'
 favicon: 'assets/images/favicon.ico'
 author: Alessio Coser
 paginate: 30

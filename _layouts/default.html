@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link rel="icon" href="{{ site.baseurl }}/{{site.favicon}}">
+<link rel="icon" href="{{ site.baseurl }}/{{site.favicon}}" sizes="48x48">
+<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/images/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/images/apple-touch-icon.png">
 
 <title>{{ page.title }} | {{site.title}}</title>
 
@@ -32,21 +34,16 @@
     <nav class="navbar navbar-expand-md">
         <div class="container">
 
-          <a class="navbar-brand text-dark font-weight-bold big d-flex align-items-center" href="{{site.baseurl}}/">
-          {% if site.logo %}
-          <img class="mr-2" src="{{site.baseurl}}/{{site.logo}}" height="40" alt="Alessio Coser">
-          {% else %}
-          <span class="d-none d-md-inline-block">{{ site.title }}</span>
-          {% endif %}
-          </a> |
+          <a class="navbar-brand brand-name d-flex align-items-center" href="{{site.baseurl}}/">
+            <img class="brand-avatar" src="{{ site.baseurl }}/{{ site.authors.alessio.avatar }}" alt="">
+            <span>{{ site.title }}</span>
+          </a>
 
-
-          <div class="d-flex align-items-center">
-
+          <div class="nav-social d-flex align-items-center">
+            <span class="nav-social-sep">|</span>
             {% for c in site.data.contact.channels %}{% if c.header %}
             <a class="d-inline-block social-icon" target="_blank" rel="noopener" href="{{ c.url }}" aria-label="{{ c.label }}">{% include icon.html name=c.icon %}</a>
             {% endif %}{% endfor %}
-
           </div>
 
           <div class="navbar-toggler-flex">
@@ -98,7 +95,6 @@
     </ul>
     <div class="copyright small">
        Site made with <a href="https://bootstrapstarter.com/template-affiliates-bootstrap-jekyll/">Affiliate - a free jekyll theme</a>.<br />
-       Logo by <a href="https://www.freepik.com/">Freepik</a>.<br />
        Copyright © {{site.title}}. All rights reserved.
     </div>
 </footer>
