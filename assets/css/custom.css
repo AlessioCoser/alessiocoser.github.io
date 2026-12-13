@@ -426,3 +426,23 @@ a.contact-card:hover {
 .timeline-more .timeline-dot:nth-child(3) { top: 24px; }
 .timeline-more .timeline-dot:nth-child(4) { top: 32px; }
 .timeline-more .timeline-dot:nth-child(5) { top: 40px; }
+
+/* About: text and experience side by side from tablet width */
+.about-text .article-post > :first-child { margin-top: 0; }
+.about-label {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #888;
+  line-height: 1.2;
+}
+@media (min-width: 768px) {
+  .about-label { padding-top: .2rem; }
+  .about-text { flex: 0 0 50%; max-width: 50%; }
+  .about-experience { flex: 0 0 50%; max-width: 50%; }
+}
+@media (max-width: 767.98px) {
+  .about-experience { margin-top: 3rem; }
+}

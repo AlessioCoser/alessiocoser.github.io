@@ -1,11 +1,21 @@
 ---
-layout: page
+layout: default
 ---
 {% comment %}The text is in pages/about.md, the rest in _data/about.yml and _data/experience.yml.{% endcomment %}
-{{ content }}
-
-<h2>{{ site.data.about.experience_title }}</h2>
-
-{% include experience-timeline.html summary=true %}
-
-<a class="btn btn-dark text-white px-4" href="{{ site.baseurl }}{{ site.cv }}">{% include icon.html name="file-earmark-pdf-fill" %} {{ site.data.about.cv_button }}</a>
+<div class="col-12">
+  <div class="mainheading">
+    <h1 class="posttitle">{{ page.title }}</h1>
+  </div>
+  <div class="row about-columns">
+    <div class="col-12 about-text pr-md-5">
+      <div class="article-post serif-font">
+        {{ content }}
+      </div>
+      <a class="btn btn-dark text-white px-4" href="{{ site.baseurl }}{{ site.cv }}">{% include icon.html name="file-earmark-pdf-fill" %} {{ site.data.about.cv_button }}</a>
+    </div>
+    <div class="col-12 about-experience">
+      <h2 class="about-label">{{ site.data.about.experience_title }}</h2>
+      {% include experience-timeline.html summary=true %}
+    </div>
+  </div>
+</div>

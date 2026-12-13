@@ -10,4 +10,6 @@ I believe a team should be autonomous and own its product across the [whole life
 
 I start from the **business problem** and work with product and business people to keep the software aligned with their goals, running workshops like **Event Storming** and **story mapping** to shape both the product and its architecture.
 
+I learn the most by teaching: I **mentor and coach** developers side by side, through pairing and mobbing, and I bring what I learn to conferences and meetups as a **speaker**.
+
 Today I practice **augmented coding**: AI coding agents driven by skills I wrote for TDD, slicing and refactoring, so that AI **amplifies engineering discipline** instead of bypassing it.
