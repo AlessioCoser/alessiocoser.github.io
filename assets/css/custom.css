@@ -416,3 +416,11 @@ a.contact-card:hover {
 .timeline-more .more-link {
   color: #222;
 }
+.timeline-more .timeline-dot {
+  width: 4px;
+  height: 4px;
+  left: calc(-1.75rem + 6px);
+  top: 8px;
+}
+.timeline-more .timeline-dot:nth-child(2) { top: 16px; }
+.timeline-more .timeline-dot:nth-child(3) { top: 24px; }
