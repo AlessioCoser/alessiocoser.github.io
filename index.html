@@ -30,7 +30,7 @@ layout: default
 <div class="row">
 <!-- Experience
 ================================================== -->
-<section class="home-section col-lg-7">
+<section class="home-section col-12 col-lg-7 order-1">
   <h2 class="section-title">{{ home.experience.title }}</h2>
   {% include experience-timeline.html limit=home.experience.count summary=true %}
   <a class="more-link" href="{{ site.baseurl }}/about-me/">{{ home.experience.more_link }} &rarr;</a>
@@ -38,7 +38,7 @@ layout: default
 
 <!-- Writing: latest posts
 ================================================== -->
-<section class="home-section col-lg-5">
+<section class="home-section col-12 col-lg-5 order-3 order-lg-2">
   <h2 class="section-title">{{ home.posts.title }}</h2>
   <ul class="post-list">
     {% for post in site.posts limit: home.posts.count %}
@@ -50,11 +50,10 @@ layout: default
   </ul>
   <a class="more-link" href="{{ site.baseurl }}/blog/">{{ home.posts.more_link }} &rarr;</a>
 </section>
-</div>
 
 <!-- What I bring to the team
 ================================================== -->
-<section class="home-section">
+<section class="home-section col-12 order-2 order-lg-3">
   <h2 class="section-title">{{ home.help.title }}</h2>
   <ul class="help-list">
     {% for item in home.help.items %}
@@ -65,6 +64,7 @@ layout: default
     {% endfor %}
   </ul>
 </section>
+</div>
 
 <!-- Talks: the first featured entry of each type (see _data/talks.yml)
 ================================================== -->
