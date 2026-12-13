@@ -463,6 +463,12 @@ a.contact-card:hover {
 .nav-social-sep { margin: 0 .75rem 0 .25rem; color: #333; }
 @media (max-width: 767.98px) {
   .brand-name { font-size: 1.1rem; }
+  .navbar-toggler { position: relative; top: 3px; }
+}
+/* Very narrow phones: no separator, so the menu button stays on the same line */
+@media (max-width: 359.98px) {
+  .nav-social-sep { display: none; }
+  .brand-avatar { margin-right: .4rem; }
 }
 /* Next to the menu links: photo and icons centred on the links' text, name on their baseline */
 @media (min-width: 768px) {
