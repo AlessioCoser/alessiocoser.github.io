@@ -1,4 +1,4 @@
-<ol class="timeline">
+<ol class="timeline{% if include.more %} timeline-continues{% endif %}">
   {% for job in site.data.experience limit: include.limit %}
   <li class="timeline-item">
     <span class="timeline-dot"></span>
@@ -7,4 +7,11 @@
     {% if include.summary %}<p class="timeline-summary">{{ job.summary }}</p>{% endif %}
   </li>
   {% endfor %}
+  {% if include.more %}{% assign earlier = site.data.experience | slice: include.limit, 100 %}{% if earlier.size > 0 %}
+  <li class="timeline-item timeline-more">
+    <span class="timeline-dot"></span><span class="timeline-dot"></span><span class="timeline-dot"></span><span class="timeline-dot"></span><span class="timeline-dot"></span>
+    <div class="timeline-period">{{ earlier.last.period | split: " " | first }} – {{ earlier.first.period | split: " " | last }}</div>
+    <a class="timeline-title more-link" href="{{ site.baseurl }}/about-me/">{{ earlier.size }} earlier roles &rarr;</a>
+  </li>
+  {% endif %}{% endif %}
 </ol>

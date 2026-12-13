@@ -1,5 +1,4 @@
 # Home page content. Icons: file names in _includes/icons (without .svg).
-# Colors: blue, orange, green, yellow, purple, plum.
 
 hero:
   name: Alessio Coser
@@ -15,41 +14,37 @@ hero:
     - icon: geo-alt-fill
       text: Trento, Italy · Remote
 
+experience:
+  title: Experience
+  count: 2
+
 help:
-  title: How I help teams
-  intro: I work hands-on with engineering teams, writing code alongside them, to deliver high-value software faster.
-  more_link: More about me
-  cards:
-    - title: Ship faster with XP and AI
+  title: What I bring to the team
+  items:
+    - title: XP in the age of AI
       icon: lightning-charge-fill
-      color: purple
-      text: "I adapt XP practices to AI-driven development: the practices change, the goal stays the same, short feedback loops and software that is easy to change."
-    - title: Build products with AI inside
+      text: Adapting XP practices to AI-assisted development, keeping feedback loops short.
+    - title: AI in real systems
       icon: robot
-      color: yellow
-      text: "Connecting AI to real systems: MCP servers, agents and multi-agent workflows that mix agent and deterministic steps where reliability matters."
-    - title: Build what the business needs
+      text: MCP servers, agents and workflows that mix AI and deterministic steps.
+    - title: Business first
       icon: kanban-fill
-      color: orange
-      text: I start from the business problem and work with product and business people, using Event Storming, story mapping and product discovery to shape both the product and its architecture.
-    - title: Evolutionary architectures
+      text: Event Storming, story mapping and discovery to shape product and architecture.
+    - title: Evolutionary architecture
       icon: diagram-3-fill
-      color: blue
-      text: I keep the architecture easy to change, evolving it with the domain through small, safe steps instead of big rewrites.
-    - title: Shape teams around products
+      text: Small, safe steps instead of big rewrites.
+    - title: Team design
       icon: people-fill
-      color: plum
-      text: Socio-technical workshops, cross-functional teams and Dynamic Reteaming, so the organization adapts as business priorities shift.
-    - title: Grow developers' skills
+      text: Socio-technical workshops, cross-functional teams, Dynamic Reteaming.
+    - title: Growing developers
       icon: mortarboard-fill
-      color: green
-      text: "Hands-on mentoring and coaching: pairing and mobbing with the team to improve technical skills and workflows, and training like <em>Clean Code that Works</em>."
+      text: "Pairing, mobbing, mentoring and training like <em>Clean Code that Works</em>."
 
 talks:
   title: Talks, workshops & training
   more_link: All talks & training
 
 posts:
-  title: Latest posts
+  title: Writing
   count: 3
   more_link: All posts

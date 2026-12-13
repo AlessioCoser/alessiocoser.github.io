@@ -2,6 +2,7 @@
 layout: post
 title:  "Escaping the magics of the frameworks: 2. HTTP Routing"
 author: alessio
+tags: [Kotlin, Spring Boot, Frameworks]
 categories: [ frameworks, springboot, jvm, kotlin, annotations, controllers ]
 image: assets/images/posts/escaping-the-magics-2-http-routing.png
 ---

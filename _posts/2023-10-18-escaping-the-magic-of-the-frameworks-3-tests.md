@@ -2,6 +2,7 @@
 layout: post
 title:  "Escaping the magics of the frameworks: 3. Tests"
 author: alessio
+tags: [Kotlin, Spring Boot, Frameworks]
 categories: [ frameworks, springboot, jvm, kotlin, annotations, tests ]
 image: assets/images/posts/escaping-the-magics-3-tests.png
 ---

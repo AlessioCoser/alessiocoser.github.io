@@ -27,18 +27,43 @@ layout: default
   </div>
 </section>
 
-<!-- How I help teams
+<div class="row">
+<!-- Experience
 ================================================== -->
-<section class="home-section">
-  <h2 class="section-title">{{ home.help.title }}</h2>
-  <p class="section-intro">{{ home.help.intro }}</p>
-  <div class="row">
-    {% for card in home.help.cards %}
-    <div class="col-md-6 col-lg-4 mb-4 feature-col">{% include feature-card.html card=card %}</div>
-    {% endfor %}
-  </div>
-  <a class="more-link" href="{{ site.baseurl }}/about-me/">{{ home.help.more_link }} &rarr;</a>
+<section class="home-section col-12 col-lg-7 order-1">
+  <h2 class="section-title">{{ home.experience.title }}</h2>
+  {% include experience-timeline.html limit=home.experience.count summary=true more=true %}
 </section>
+
+<!-- Writing: latest posts
+================================================== -->
+<section class="home-section col-12 col-lg-5 order-3 order-lg-2">
+  <h2 class="section-title">{{ home.posts.title }}</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit: home.posts.count %}
+    <li>
+      <a class="serif-font" href="{{ post.url | absolute_url }}">{{ post.title }}</a>
+      <div class="post-list-meta"><span>{{ post.date | date: "%b %Y" }}</span>{% include post-tags.html tags=post.tags %}</div>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="more-link" href="{{ site.baseurl }}/blog/">{{ home.posts.more_link }} &rarr;</a>
+</section>
+
+<!-- What I bring to the team
+================================================== -->
+<section class="home-section col-12 order-2 order-lg-3">
+  <h2 class="section-title">{{ home.help.title }}</h2>
+  <ul class="help-list">
+    {% for item in home.help.items %}
+    <li>
+      <span class="help-icon">{% include icon.html name=item.icon %}</span>
+      <div><strong>{{ item.title }}</strong><p class="small text-muted mb-0">{{ item.text }}</p></div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+</div>
 
 <!-- Talks: the first featured entry of each type (see _data/talks.yml)
 ================================================== -->
@@ -48,26 +73,12 @@ layout: default
     {% assign groups = "workshops:workshop,talks:talk,training:training" | split: "," %}
     {% for group in groups %}
       {% assign parts = group | split: ":" %}
-      {% assign group_key = parts[0] %}{% assign type = parts[1] %}{% assign variant = forloop.index0 %}
+      {% assign group_key = parts[0] %}{% assign type = parts[1] %}
       {% assign item = site.data.talks[group_key] | where: "featured", true | first %}
       {% if item %}
-      <div class="col-md-4 mb-4">{% include talk-card.html item=item type=type variant=variant %}</div>
+      <div class="col-md-4 mb-4">{% include talk-card.html item=item type=type %}</div>
       {% endif %}
     {% endfor %}
   </div>
   <a class="more-link" href="{{ site.baseurl }}/talks/">{{ home.talks.more_link }} &rarr;</a>
-</section>
-
-<!-- Latest posts
-================================================== -->
-<section class="home-section">
-  <h2 class="section-title">{{ home.posts.title }}</h2>
-  <div class="row">
-    {% for post in site.posts limit: home.posts.count %}
-    <div class="col-md-4 mb-4">
-      {% include postbox.html %}
-    </div>
-    {% endfor %}
-  </div>
-  <a class="more-link" href="{{ site.baseurl }}/blog/">{{ home.posts.more_link }} &rarr;</a>
 </section>

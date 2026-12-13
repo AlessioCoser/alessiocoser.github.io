@@ -2,6 +2,7 @@
 layout: post
 title:  "Escaping the magics of the frameworks: 4. Dependencies"
 author: alessio
+tags: [Kotlin, Spring Boot, Frameworks]
 categories: [ frameworks, springboot, jvm, kotlin, annotations, dependencies, ioc, 'depdendency injection' ]
 image: assets/images/posts/escaping-the-magics-4-dependencies.png
 ---
